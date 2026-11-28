@@ -3474,36 +3474,188 @@ const QuestionSlide: Page = () => (
         height: '780px',
         display: 'flex',
         flexDirection: 'column',
-        gap: '48px',
-        padding: '88px 96px',
+        gap: '0px',
+        padding: '80px 88px',
         border: '4px solid #0a0a0a',
         boxShadow: '12px 12px 0 #0a0a0a',
         background: 'repeating-linear-gradient(180deg, #ff0a55 0px, #ff0a55 5px, #f2074f 5px, #f2074f 8px)',
       }}
     >
-      <p
-        style={{
-          fontFamily: "'Jersey 15', 'Courier New', monospace",
-          fontSize: '31px',
-          color: '#0a0a0a',
-          fontWeight: '400',
-          letterSpacing: '4px',
-        }}
-      >
-        {'LA PREGUNTA CENTRAL'}
-      </p>
-      <p
-        style={{
-          fontFamily: "'Jersey 15', 'Courier New', monospace",
-          fontSize: '148px',
-          fontWeight: '400',
-          lineHeight: '1.05',
-          color: '#fef6e8',
-          textShadow: '6px 6px 0 #7a0428',
-        }}
-      >
-        {'¿Y si cada tarea hiciera más fácil la siguiente?'}
-      </p>
+      <div style={{ flex: '1', display: 'flex', flexDirection: 'row', gap: '56px' }}>
+        <div style={{ flex: '1', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '44px' }}>
+          <p
+            style={{
+              fontFamily: "'Jersey 15', 'Courier New', monospace",
+              fontSize: '31px',
+              color: '#0a0a0a',
+              letterSpacing: '4px',
+            }}
+          >
+            {'LA PREGUNTA CENTRAL'}
+          </p>
+          <p
+            style={{
+              fontFamily: "'Jersey 15', 'Courier New', monospace",
+              fontSize: '150px',
+              fontWeight: '400',
+              lineHeight: '1.02',
+              color: '#fef6e8',
+              textShadow: '6px 6px 0 #7a0428',
+            }}
+          >
+            {'¿Y si cada tarea'}
+            <br />
+            {'hiciera más fácil'}
+            <br />
+            {'la siguiente?'}
+          </p>
+        </div>
+        <div
+          style={{ width: '440px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', gap: '24px' }}
+        >
+          <p
+            style={{
+              fontFamily: "'Jersey 15', 'Courier New', monospace",
+              fontSize: '31px',
+              color: '#0a0a0a',
+              letterSpacing: '3px',
+            }}
+          >
+            {'ESFUERZO POR TAREA'}
+          </p>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'flex-end',
+              gap: '24px',
+              borderBottom: '4px solid #0a0a0a',
+              padding: '0 0 0 4px',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'flex-end',
+                gap: '14px',
+              }}
+            >
+              <div
+                style={{
+                  width: '64px',
+                  height: '380px',
+                  background: '#fef6e8',
+                  border: '4px solid #0a0a0a',
+                  boxShadow: '6px 6px 0 #7a0428',
+                }}
+              ></div>
+              <p
+                style={{ fontFamily: "'Press Start 2P', 'Courier New', monospace", fontSize: '20px', color: '#0a0a0a' }}
+              >
+                {'T1'}
+              </p>
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'flex-end',
+                gap: '14px',
+              }}
+            >
+              <div
+                style={{
+                  width: '64px',
+                  height: '300px',
+                  background: '#fef6e8',
+                  border: '4px solid #0a0a0a',
+                  boxShadow: '6px 6px 0 #7a0428',
+                }}
+              ></div>
+              <p
+                style={{ fontFamily: "'Press Start 2P', 'Courier New', monospace", fontSize: '20px', color: '#0a0a0a' }}
+              >
+                {'T2'}
+              </p>
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'flex-end',
+                gap: '14px',
+              }}
+            >
+              <div
+                style={{
+                  width: '64px',
+                  height: '228px',
+                  background: '#fef6e8',
+                  border: '4px solid #0a0a0a',
+                  boxShadow: '6px 6px 0 #7a0428',
+                }}
+              ></div>
+              <p
+                style={{ fontFamily: "'Press Start 2P', 'Courier New', monospace", fontSize: '20px', color: '#0a0a0a' }}
+              >
+                {'T3'}
+              </p>
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'flex-end',
+                gap: '14px',
+              }}
+            >
+              <div
+                style={{
+                  width: '64px',
+                  height: '168px',
+                  background: '#fef6e8',
+                  border: '4px solid #0a0a0a',
+                  boxShadow: '6px 6px 0 #7a0428',
+                }}
+              ></div>
+              <p
+                style={{ fontFamily: "'Press Start 2P', 'Courier New', monospace", fontSize: '20px', color: '#0a0a0a' }}
+              >
+                {'T4'}
+              </p>
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'flex-end',
+                gap: '14px',
+              }}
+            >
+              <div
+                style={{
+                  width: '64px',
+                  height: '120px',
+                  background: '#fef6e8',
+                  border: '4px solid #0a0a0a',
+                  boxShadow: '6px 6px 0 #7a0428',
+                }}
+              ></div>
+              <p
+                style={{ fontFamily: "'Press Start 2P', 'Courier New', monospace", fontSize: '20px', color: '#0a0a0a' }}
+              >
+                {'T5'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
     <div
       style={{
@@ -11737,7 +11889,9 @@ const IndexGrowthSlide: Page = () => (
                 lineHeight: '1.3',
               }}
             >
-              {'“Agent instruction bloat” en Caution: los archivos de contexto se acumulan.'}
+              {
+                'Marca el “agent instruction bloat” como algo a evitar: los archivos de contexto crecen hasta contradecirse.'
+              }
             </p>
           </div>
           <div
@@ -11769,7 +11923,7 @@ const IndexGrowthSlide: Page = () => (
               }}
             >
               {
-                'En un estudio, los archivos de contexto bajaron el éxito en 5 de 8 configuraciones y subieron el costo más de 20%.'
+                'Los AGENTS.md generados por un LLM bajaron el éxito en 5 de 8 configuraciones y subieron el costo ~20%.'
               }
             </p>
           </div>
@@ -12766,7 +12920,7 @@ const AuditMatrixSlide: Page = () => (
                   flex: '1',
                 }}
               >
-                {'Auto-aceptar + muestreo'}
+                {'Acepta con CI + auditor'}
               </p>
             </div>
             <p
@@ -12777,7 +12931,7 @@ const AuditMatrixSlide: Page = () => (
                 lineHeight: '1.35',
               }}
             >
-              {'Revisa al azar uno de cada diez, cada semana.'}
+              {'Si pasa los checks y el auditor, entra solo. Si falla, un revert lo deshace.'}
             </p>
           </div>
         </div>
@@ -13518,24 +13672,13 @@ const MicroArchSlide: Page = () => (
 );
 
 const DivCierreSlide: Page = () => (
-  <div
-    className="osa"
-    style={{
-      background: '#0e5c3a',
-      color: '#0a0a0a',
-      fontFamily: "'Space Grotesk', Arial, sans-serif",
-      padding: '96px 76px 64px 64px',
-      display: 'flex',
-      flexDirection: 'column',
-    }}
-  >
+  <div className="osa" style={{ background: '#0e5c3a' }}>
     <svg
-      aria-label={'Fondo verde con copos y árboles pixelados'}
-      width={'1920'}
-      height={'1080'}
+      xmlns={'http://www.w3.org/2000/svg'}
       viewBox={'0 0 1920 1080'}
-      style={{ position: 'absolute', left: '0', top: '0', width: '1920px', height: '1080px' }}
       shapeRendering={'crispEdges'}
+      aria-label={'Fondo verde con copos y árboles pixelados'}
+      style={{ position: 'absolute', top: '0', left: '0', width: '1920px', height: '1080px' }}
     >
       <defs>
         <pattern x={'0'} y={'0'} width={'240'} height={'240'} patternUnits={'userSpaceOnUse'}>
@@ -13586,8 +13729,8 @@ const DivCierreSlide: Page = () => (
     <div
       style={{
         position: 'absolute',
-        left: '140px',
         top: '300px',
+        left: '140px',
         width: '1180px',
         display: 'flex',
         flexDirection: 'column',
@@ -13603,41 +13746,59 @@ const DivCierreSlide: Page = () => (
           flexDirection: 'row',
           alignItems: 'center',
           padding: '0 18px',
+          background: 'repeating-linear-gradient(180deg, #fef6e8 0, #fef6e8 5px, #0a0a0a 5px, #0a0a0a 8px)',
           borderBottom: '4px solid #0a0a0a',
-          background: 'repeating-linear-gradient(180deg, #fef6e8 0px, #fef6e8 5px, #0a0a0a 5px, #0a0a0a 8px)',
         }}
       >
-        <div style={{ width: '30px', height: '30px', background: '#fef6e8', border: '4px solid #0a0a0a' }}></div>
+        <div
+          style={{
+            width: '30px',
+            height: '30px',
+            display: 'flex',
+            flexDirection: 'column',
+            background: '#fef6e8',
+            border: '4px solid #0a0a0a',
+          }}
+        ></div>
         <div style={{ flex: '1' }}></div>
         <p
           style={{
+            padding: '0 22px',
             fontFamily: "'Jersey 15', 'Courier New', monospace",
             fontSize: '27px',
             fontWeight: '400',
             color: '#0a0a0a',
             background: '#fef6e8',
-            padding: '0 22px',
           }}
         >
           {'Copiando…'}
         </p>
         <div style={{ flex: '1' }}></div>
-        <div style={{ width: '30px', height: '30px', background: '#fef6e8', border: '4px solid #0a0a0a' }}></div>
+        <div
+          style={{
+            width: '30px',
+            height: '30px',
+            display: 'flex',
+            flexDirection: 'column',
+            background: '#fef6e8',
+            border: '4px solid #0a0a0a',
+          }}
+        ></div>
       </div>
-      <div style={{ flex: '1', display: 'flex', flexDirection: 'column', padding: '56px 64px', gap: '44px' }}>
-        <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: '48px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '44px', flex: '1', padding: '56px 64px' }}>
+        <div style={{ display: 'flex', flexDirection: 'row', gap: '48px', alignItems: 'start' }}>
           <p
             style={{
               fontFamily: "'Press Start 2P', 'Courier New', monospace",
               fontSize: '120px',
-              color: '#ff0a55',
               lineHeight: '1',
+              color: '#ff0a55',
               textShadow: '8px 8px 0 #0a0a0a',
             }}
           >
             {'04'}
           </p>
-          <div style={{ flex: '1', display: 'flex', flexDirection: 'column', gap: '18px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', flex: '1' }}>
             <h2
               style={{
                 fontFamily: "'Jersey 15', 'Courier New', monospace",
@@ -13653,27 +13814,135 @@ const DivCierreSlide: Page = () => (
               style={{
                 fontFamily: "'Space Grotesk', Arial, sans-serif",
                 fontSize: '32px',
-                color: '#0a0a0a',
                 lineHeight: '1.35',
+                color: '#0a0a0a',
               }}
             >
-              {'Qué cambió, qué aprendimos y qué hacer el lunes.'}
+              {'Qué cambió y qué aprendimos.'}
             </p>
           </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'row', gap: '10px' }}>
-          <div style={{ width: '66px', height: '40px', border: '4px solid #0a0a0a', background: '#ff0a55' }}></div>
-          <div style={{ width: '66px', height: '40px', border: '4px solid #0a0a0a', background: '#ff0a55' }}></div>
-          <div style={{ width: '66px', height: '40px', border: '4px solid #0a0a0a', background: '#ff0a55' }}></div>
-          <div style={{ width: '66px', height: '40px', border: '4px solid #0a0a0a', background: '#ff0a55' }}></div>
-          <div style={{ width: '66px', height: '40px', border: '4px solid #0a0a0a', background: '#ff0a55' }}></div>
-          <div style={{ width: '66px', height: '40px', border: '4px solid #0a0a0a', background: '#ff0a55' }}></div>
-          <div style={{ width: '66px', height: '40px', border: '4px solid #0a0a0a', background: '#ff0a55' }}></div>
-          <div style={{ width: '66px', height: '40px', border: '4px solid #0a0a0a', background: '#ff0a55' }}></div>
-          <div style={{ width: '66px', height: '40px', border: '4px solid #0a0a0a', background: '#ff0a55' }}></div>
-          <div style={{ width: '66px', height: '40px', border: '4px solid #0a0a0a', background: '#ff0a55' }}></div>
-          <div style={{ width: '66px', height: '40px', border: '4px solid #0a0a0a', background: '#ff0a55' }}></div>
-          <div style={{ width: '66px', height: '40px', border: '4px solid #0a0a0a', background: '#ff0a55' }}></div>
+          <div
+            style={{
+              width: '66px',
+              height: '40px',
+              display: 'flex',
+              flexDirection: 'column',
+              background: '#ff0a55',
+              border: '4px solid #0a0a0a',
+            }}
+          ></div>
+          <div
+            style={{
+              width: '66px',
+              height: '40px',
+              display: 'flex',
+              flexDirection: 'column',
+              background: '#ff0a55',
+              border: '4px solid #0a0a0a',
+            }}
+          ></div>
+          <div
+            style={{
+              width: '66px',
+              height: '40px',
+              display: 'flex',
+              flexDirection: 'column',
+              background: '#ff0a55',
+              border: '4px solid #0a0a0a',
+            }}
+          ></div>
+          <div
+            style={{
+              width: '66px',
+              height: '40px',
+              display: 'flex',
+              flexDirection: 'column',
+              background: '#ff0a55',
+              border: '4px solid #0a0a0a',
+            }}
+          ></div>
+          <div
+            style={{
+              width: '66px',
+              height: '40px',
+              display: 'flex',
+              flexDirection: 'column',
+              background: '#ff0a55',
+              border: '4px solid #0a0a0a',
+            }}
+          ></div>
+          <div
+            style={{
+              width: '66px',
+              height: '40px',
+              display: 'flex',
+              flexDirection: 'column',
+              background: '#ff0a55',
+              border: '4px solid #0a0a0a',
+            }}
+          ></div>
+          <div
+            style={{
+              width: '66px',
+              height: '40px',
+              display: 'flex',
+              flexDirection: 'column',
+              background: '#ff0a55',
+              border: '4px solid #0a0a0a',
+            }}
+          ></div>
+          <div
+            style={{
+              width: '66px',
+              height: '40px',
+              display: 'flex',
+              flexDirection: 'column',
+              background: '#ff0a55',
+              border: '4px solid #0a0a0a',
+            }}
+          ></div>
+          <div
+            style={{
+              width: '66px',
+              height: '40px',
+              display: 'flex',
+              flexDirection: 'column',
+              background: '#ff0a55',
+              border: '4px solid #0a0a0a',
+            }}
+          ></div>
+          <div
+            style={{
+              width: '66px',
+              height: '40px',
+              display: 'flex',
+              flexDirection: 'column',
+              background: '#ff0a55',
+              border: '4px solid #0a0a0a',
+            }}
+          ></div>
+          <div
+            style={{
+              width: '66px',
+              height: '40px',
+              display: 'flex',
+              flexDirection: 'column',
+              background: '#ff0a55',
+              border: '4px solid #0a0a0a',
+            }}
+          ></div>
+          <div
+            style={{
+              width: '66px',
+              height: '40px',
+              display: 'flex',
+              flexDirection: 'column',
+              background: '#ff0a55',
+              border: '4px solid #0a0a0a',
+            }}
+          ></div>
         </div>
         <p style={{ fontFamily: "'JetBrains Mono', 'Courier New', monospace", fontSize: '26px', color: '#0a0a0a' }}>
           {'Copiando sabiduría al repo… acto 4 de 4'}
@@ -13683,24 +13952,23 @@ const DivCierreSlide: Page = () => (
     <div
       style={{
         position: 'absolute',
-        left: '1480px',
         top: '130px',
+        left: '1480px',
         width: '340px',
         height: '860px',
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'space-between',
         alignItems: 'center',
+        justifyContent: 'space-between',
       }}
     >
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'center' }}>
         <svg
-          aria-label={'Carpeta'}
-          width={'72'}
-          height={'54'}
+          xmlns={'http://www.w3.org/2000/svg'}
           viewBox={'0 0 72 54'}
-          style={{ width: '72px', height: '54px' }}
           shapeRendering={'crispEdges'}
+          aria-label={'Carpeta'}
+          style={{ width: '72px', height: '54px' }}
         >
           <rect x={'6'} y={'0'} width={'6'} height={'6'} fill={'#0a0a0a'} />
           <rect x={'12'} y={'0'} width={'6'} height={'6'} fill={'#0a0a0a'} />
@@ -13801,25 +14069,24 @@ const DivCierreSlide: Page = () => (
         </svg>
         <p
           style={{
+            padding: '2px 12px',
             fontFamily: "'Jersey 15', 'Courier New', monospace",
             fontSize: '27px',
             fontWeight: '400',
             color: '#fef6e8',
             background: '#0a0a0a',
-            padding: '2px 12px',
           }}
         >
           {'Problema'}
         </p>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'center' }}>
         <svg
-          aria-label={'Carpeta'}
-          width={'72'}
-          height={'54'}
+          xmlns={'http://www.w3.org/2000/svg'}
           viewBox={'0 0 72 54'}
-          style={{ width: '72px', height: '54px' }}
           shapeRendering={'crispEdges'}
+          aria-label={'Carpeta'}
+          style={{ width: '72px', height: '54px' }}
         >
           <rect x={'6'} y={'0'} width={'6'} height={'6'} fill={'#0a0a0a'} />
           <rect x={'12'} y={'0'} width={'6'} height={'6'} fill={'#0a0a0a'} />
@@ -13920,25 +14187,24 @@ const DivCierreSlide: Page = () => (
         </svg>
         <p
           style={{
+            padding: '2px 12px',
             fontFamily: "'Jersey 15', 'Courier New', monospace",
             fontSize: '27px',
             fontWeight: '400',
             color: '#fef6e8',
             background: '#0a0a0a',
-            padding: '2px 12px',
           }}
         >
           {'Idea'}
         </p>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'center' }}>
         <svg
-          aria-label={'Carpeta'}
-          width={'72'}
-          height={'54'}
+          xmlns={'http://www.w3.org/2000/svg'}
           viewBox={'0 0 72 54'}
-          style={{ width: '72px', height: '54px' }}
           shapeRendering={'crispEdges'}
+          aria-label={'Carpeta'}
+          style={{ width: '72px', height: '54px' }}
         >
           <rect x={'6'} y={'0'} width={'6'} height={'6'} fill={'#0a0a0a'} />
           <rect x={'12'} y={'0'} width={'6'} height={'6'} fill={'#0a0a0a'} />
@@ -14039,25 +14305,24 @@ const DivCierreSlide: Page = () => (
         </svg>
         <p
           style={{
+            padding: '2px 12px',
             fontFamily: "'Jersey 15', 'Courier New', monospace",
             fontSize: '27px',
             fontWeight: '400',
             color: '#fef6e8',
             background: '#0a0a0a',
-            padding: '2px 12px',
           }}
         >
           {'Lo que hicimos'}
         </p>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'center' }}>
         <svg
-          aria-label={'Carpeta'}
-          width={'72'}
-          height={'54'}
+          xmlns={'http://www.w3.org/2000/svg'}
           viewBox={'0 0 72 54'}
-          style={{ width: '72px', height: '54px' }}
           shapeRendering={'crispEdges'}
+          aria-label={'Carpeta'}
+          style={{ width: '72px', height: '54px' }}
         >
           <rect x={'6'} y={'0'} width={'6'} height={'6'} fill={'#0a0a0a'} />
           <rect x={'12'} y={'0'} width={'6'} height={'6'} fill={'#0a0a0a'} />
@@ -14158,25 +14423,24 @@ const DivCierreSlide: Page = () => (
         </svg>
         <p
           style={{
+            padding: '2px 12px',
             fontFamily: "'Jersey 15', 'Courier New', monospace",
             fontSize: '27px',
             fontWeight: '400',
             color: '#fef6e8',
             background: '#0a0a0a',
-            padding: '2px 12px',
           }}
         >
           {'A escala'}
         </p>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', alignItems: 'center' }}>
         <svg
-          aria-label={'Carpeta'}
-          width={'72'}
-          height={'54'}
+          xmlns={'http://www.w3.org/2000/svg'}
           viewBox={'0 0 72 54'}
-          style={{ width: '72px', height: '54px' }}
           shapeRendering={'crispEdges'}
+          aria-label={'Carpeta'}
+          style={{ width: '72px', height: '54px' }}
         >
           <rect x={'6'} y={'0'} width={'6'} height={'6'} fill={'#0a0a0a'} />
           <rect x={'12'} y={'0'} width={'6'} height={'6'} fill={'#0a0a0a'} />
@@ -14277,12 +14541,12 @@ const DivCierreSlide: Page = () => (
         </svg>
         <p
           style={{
+            padding: '2px 12px',
             fontFamily: "'Jersey 15', 'Courier New', monospace",
             fontSize: '27px',
             fontWeight: '400',
             color: '#0a0a0a',
             background: '#fef6e8',
-            padding: '2px 12px',
           }}
         >
           {'Cierre'}
@@ -14292,26 +14556,25 @@ const DivCierreSlide: Page = () => (
     <div
       style={{
         position: 'absolute',
-        left: '0',
         top: '0',
+        left: '0',
         width: '1920px',
         height: '52px',
-        background: '#fef6e8',
-        borderBottom: '4px solid #0a0a0a',
         display: 'flex',
         flexDirection: 'row',
-        alignItems: 'center',
         gap: '4px',
+        alignItems: 'center',
         padding: '0 28px',
+        background: '#fef6e8',
+        borderBottom: '4px solid #0a0a0a',
       }}
     >
       <svg
-        aria-label={'Árbol pixelado'}
-        width={'28'}
-        height={'28'}
+        xmlns={'http://www.w3.org/2000/svg'}
         viewBox={'0 0 28 28'}
-        style={{ width: '28px', height: '28px' }}
         shapeRendering={'crispEdges'}
+        aria-label={'Árbol pixelado'}
+        style={{ width: '28px', height: '28px' }}
       >
         <g fill={'#ff0a55'}>
           <rect x={'12'} y={'0'} width={'4'} height={'4'} />
@@ -14343,63 +14606,63 @@ const DivCierreSlide: Page = () => (
       </svg>
       <p
         style={{
+          padding: '0 24px 0 12px',
           fontFamily: "'Jersey 15', 'Courier New', monospace",
           fontSize: '27px',
           fontWeight: '400',
           color: '#0a0a0a',
-          padding: '0 24px 0 12px',
         }}
       >
         {'Compound Engineering'}
       </p>
       <p
         style={{
+          padding: '2px 14px',
           fontFamily: "'Jersey 15', 'Courier New', monospace",
           fontSize: '27px',
           color: '#0a0a0a',
-          padding: '2px 14px',
         }}
       >
         {'Problema'}
       </p>
       <p
         style={{
+          padding: '2px 14px',
           fontFamily: "'Jersey 15', 'Courier New', monospace",
           fontSize: '27px',
           color: '#0a0a0a',
-          padding: '2px 14px',
         }}
       >
         {'Idea'}
       </p>
       <p
         style={{
+          padding: '2px 14px',
           fontFamily: "'Jersey 15', 'Courier New', monospace",
           fontSize: '27px',
           color: '#0a0a0a',
-          padding: '2px 14px',
         }}
       >
         {'Lo que hicimos'}
       </p>
       <p
         style={{
+          padding: '2px 14px',
           fontFamily: "'Jersey 15', 'Courier New', monospace",
           fontSize: '27px',
           color: '#0a0a0a',
-          padding: '2px 14px',
         }}
       >
         {'A escala'}
       </p>
       <p
         style={{
+          padding: '2px 14px',
           fontFamily: "'Jersey 15', 'Courier New', monospace",
           fontSize: '27px',
           fontWeight: '400',
           color: '#fef6e8',
           background: '#0a0a0a',
-          padding: '2px 14px',
         }}
       >
         {'Cierre'}
@@ -14407,22 +14670,22 @@ const DivCierreSlide: Page = () => (
       <div style={{ flex: '1' }}></div>
       <p
         style={{
+          padding: '0 20px',
           fontFamily: "'Jersey 15', 'Courier New', monospace",
           fontSize: '27px',
           color: '#0a0a0a',
-          padding: '0 20px',
         }}
       >
         {'Posadev 2026'}
       </p>
       <p
         style={{
+          padding: '2px 14px',
           fontFamily: "'JetBrains Mono', 'Courier New', monospace",
           fontSize: '24px',
           fontWeight: '700',
           color: '#fef6e8',
           background: '#c20842',
-          padding: '2px 14px',
         }}
       >
         {'29 / 35'}
@@ -18602,7 +18865,7 @@ export const notes = [
   '[3:45] [Momento ligero: deja que vean la ilustración un segundo.] El bus factor: cuántas personas tendrían que faltar para que el proyecto se detenga. Todos tenemos a esa persona a la que todos le preguntan. Ahora imagínense un compañero que trabaja contigo una hora y desaparece para siempre. Eso es cada sesión que cerraste sin guardar nada. → Transición: “Y los agentes lo empeoran, porque…”',
   '[4:30] …los agentes te hacen más rápido. Más cambios, más PRs. [Clic] Pero sin memoria, también olvidas más rápido. Más velocidad no es más aprendizaje. Así que, ¿quién va a mantener ese código? Alguien que entienda el porqué. Y el porqué solo sobrevive si lo guardamos en el repo. Esa es la charla en una frase: cada sesión con un agente debería dejar algo en el repo para que la siguiente empiece más arriba. → Transición: “Para eso hay una idea con nombre.”',
   '[5:15] Acto uno: la idea.',
-  '[5:30] [Pausa de dos segundos.] Normalmente cada tarea hace la siguiente un poco más difícil: más código, más casos, más cosas que recordar. ¿Y si fuera al revés? → Transición: “A eso le llamamos…”',
+  '[5:30] [Pausa de dos segundos.] Normalmente cada tarea hace la siguiente un poco más difícil: más código, más casos, más cosas que recordar. ¿Y si fuera al revés? Que el esfuerzo bajara con cada tarea, como en esas barras. → Transición: “A eso le llamamos…”',
   '[6:00] …Compound Engineering; el término lo popularizó el equipo de Every. Cada tarea debe hacer más fácil la siguiente. Planear, trabajar y revisar ya lo hacemos. [Clic] La cuarta fase, compound, es devolver lo aprendido al repo. [Momento ligero] Es como una posada: si cada invitado trae algo, la fiesta crece sola; si todos llegan con las manos vacías, cada año empiezas de cero. → Transición: “Visualmente se ve así.”',
   '[7:15] La misma semana, con compound. Lunes llega sin nada. Martes ya llega con un AGENTS.md. Miércoles con skills. Jueves con tests y decisiones documentadas. Cada vuelta agrega una capa. Eso es el interés compuesto, sin fórmulas. → Transición: “¿Cómo se hace en la práctica? Con herramientas que ya tienen.”',
   '[8:00] Uso Claude Code de ejemplo, pero esto existe en Codex, Cursor y Devin. [Clic] Planear: plan mode investiga sin tocar nada y deja un plan. [Clic] Trabajar: subagentes con contexto aislado. [Clic] Revisar: revisión antes del PR. [Clic] Y compound, en rosa: el rosa en toda la charla significa “lo que se queda en el repo”. Fíjense en la fila de abajo de cada tarjeta: cada fase deja algo. Para quien quiera código: los comandos están en cada tarjeta. → Transición: “Pero, ¿qué se guarda exactamente?”',
@@ -18617,10 +18880,10 @@ export const notes = [
   '[19:00] Primera pregunta: ¿esto ya existe o lo tengo que construir? Buena noticia: los productos ya van hacia allá. ChatGPT tiene memoria solo de proyecto: los chats de un proyecto usan otros chats de ese mismo proyecto y no tu memoria general; en proyectos compartidos se activa sola. Devin te sugiere qué recordar a partir de tus correcciones, tú lo editas o lo descartas, y cada nota la fijas a un repo, a todos o a ninguno; por cierto, está migrando Knowledge a skills. Y Claude Code tiene auto memory: el agente escribe sus propias notas, una carpeta por repo, y al iniciar solo carga las primeras 200 líneas o 25 KB de su índice. Ojo con un detalle: esa memoria vive en tu máquina, no se comparte con el equipo. Los tres hacen lo mismo: capturan sin que se los pidas, lo acotan al proyecto y cargan poco. → Transición: “Si construyes tu propio harness, este es el patrón a copiar.”',
   '[20:15] Así lo construiría yo. [Clic] Captura el transcript al cerrar la sesión. [Clic] Otro agente destila qué aprendimos. [Clic] Lo clasifica: regla, skill, test, ADR o nota. [Clic] En verde, porque es humano: una persona aprueba el diff. El verde en toda la charla significa “decide una persona”. [Clic] De noche se consolida: fusiona, resuelve contradicciones, poda. [Clic] Y en la siguiente sesión se carga el índice del proyecto. → Transición: “Ahora, ¿dónde vive todo eso que se guarda?”',
   '[21:45] Memoria por proyecto, no por usuario. Piénsenlo en tres alcances anidados. Sesión: lo de hoy, efímero; se consolida o se olvida. Proyecto, en rosa: decisiones, glosario, convenciones, quién sabe qué. Y org: lo que aplica a toda la empresa. A la derecha, cómo se vería en disco: un índice corto por proyecto y el detalle en carpetas. La regla que evita el basurero: promoción, no copia. Algo de una sesión sube al proyecto solo si se repite; del proyecto a la org, solo con revisión. Y nunca al revés: lo de un proyecto no contamina a otro. Por eso importa lo que vimos hace un momento: si la memoria vive solo en tu laptop, no es del proyecto, es tuya. → Transición: “Pero si todo se guarda, el índice crece.”',
-  '[23:00] [Momento ligero: dato sorprendente.] El índice también tiene interés compuesto. Claude Code solo carga las primeras 200 líneas o 25 KB de su índice de memoria al iniciar; lo demás, el agente no sabe que existe. Thoughtworks puso agent instruction bloat en Caution. Y un estudio de ETH Zürich encontró que archivos de contexto mal cuidados bajaron el éxito en 5 de 8 configuraciones y subieron el costo más de 20%. La curva es ilustrativa; el problema no. → Transición: “La solución principal es simple.”',
+  '[23:00] [Momento ligero: dato sorprendente.] El índice también tiene interés compuesto. Claude Code solo carga las primeras 200 líneas o 25 KB de su índice de memoria al iniciar; lo demás, el agente no sabe que existe. Thoughtworks, en su Technology Radar, puso el agent instruction bloat en Caution, que es su categoría de “procedan con cuidado”: instrucciones que se acumulan hasta volverse largas, contradictorias y viejas. Y un estudio de ETH Zürich, presentado en ICLR, encontró que los AGENTS.md generados por un LLM bajaron un poco el éxito en 5 de 8 configuraciones y subieron el costo alrededor de 20%; los escritos a mano ayudaron poquito, pero también costaron más. La curva es ilustrativa; el problema no. → Transición: “La solución principal es simple.”',
   '[24:00] Un índice de índices. [Clic] Nivel cero, en rosa, se carga siempre y cabe en 200 líneas: qué es el proyecto, reglas duras y el mapa. [Clic] Nivel uno: un índice por dominio, una línea por documento; para eso sirve el campo summary del template. [Clic] Nivel dos: el documento completo, solo si la tarea lo toca. Para los expertos: generar el índice en CI, archivar lo reemplazado y consolidar están en el apéndice. → Transición: “Segunda pregunta: si los agentes escriben todo esto, ¿quién lo revisa?”',
   '[25:15] En equipos que ya usan software factories, los agentes generan muchísimos cambios y muchísimos ADRs. Nadie puede leerlos todos, y si la memoria está mal, el error también se vuelve compuesto. Así que no auditamos todo: armamos una tubería de confianza. Uno: el agente propone y el ADR nace como proposed. Dos: CI valida lo mecánico: template completo, sin choques con ADRs vigentes y con una Confirmación ejecutable. Tres: un auditor, otro modelo con contexto limpio, compara el ADR contra el código. Un estudio con 980 ADRs de 109 proyectos muestra que los modelos sí ayudan a detectar violaciones; úsenlo como filtro, no como juez. Cuatro, en verde: decide una persona, pero solo donde el riesgo lo pide. En mi caso, el ADR innecesario del intento dos lo encontré yo, a mano. Este flujo pone filtros antes. → Transición: “¿Y dónde exactamente tiene que entrar la persona?”',
-  '[26:30] El paso cuatro del flujo, en detalle. Para decidir dónde entra una persona, dos preguntas: ¿cuánto del sistema toca? y ¿se puede deshacer? [Clic] Lo local y reversible: que se acepte solo y revisas uno de cada diez cada semana. [Clic] Lo que toca mucho pero se revierte: revisa la confirmación, no la prosa. [Clic] Lo local pero irreversible: una persona aprueba con un resumen del auditor. [Clic] Y en verde, lo sistémico e irreversible: auth, datos, dinero, contratos. Ahí siempre revisa una persona. [Clic] La regla de oro: un agente propone, solo una persona acepta; lo hacen cumplir con CODEOWNERS. → Transición: “Tercera pregunta: ¿y si no tengo un monolito?”',
+  '[26:30] El paso cuatro del flujo, en detalle. Para decidir dónde entra una persona, dos preguntas: ¿cuánto del sistema toca? y ¿se puede deshacer? [Clic] Lo local y reversible: si pasa CI y el auditor, entra solo; si algo sale mal, un revert lo deshace. [Clic] Lo que toca mucho pero se revierte: revisa la confirmación, no la prosa. [Clic] Lo local pero irreversible: una persona aprueba con un resumen del auditor. [Clic] Y en verde, lo sistémico e irreversible: auth, datos, dinero, contratos. Ahí siempre revisa una persona. [Clic] La regla de oro: un agente propone, solo una persona acepta; lo hacen cumplir con CODEOWNERS. → Transición: “Tercera pregunta: ¿y si no tengo un monolito?”',
   '[28:15] Con cuarenta microservicios, el agente de pagos necesita saber qué decidió el equipo de usuarios. [Clic] Cada repo sigue siendo la fuente de verdad. [Clic] En cada merge, CI publica a un servicio de manuales que solo indexa y sirve. [Clic] Y se expone por MCP, así cualquier agente lo consulta desde cualquier repo. No hay que construirlo de cero: Backstage y Red Hat Developer Hub ya exponen su catálogo y docs como herramientas MCP. La API detallada está en el apéndice. → Transición: “Volvamos a donde empezamos.”',
   '[29:45] Acto cuatro: el cierre.',
   '[30:00] ¿Se acuerdan del “eso ya lo intentamos varias veces”? Las barras negras son las veces por semana que tuve que re-explicarle algo al agente. La línea verde marca el día en que el agente por fin vio la memoria. [Clic] La línea rosa son los ADRs, que crecen de 4 a 16. [Clic] En números: las re-explicaciones pasaron de 3,3 a 0 por cada 100 mensajes; es una muestra pequeña, tómenlo como patrón. Las sesiones que consultaron la memoria pasaron de 33% a 73%. Y un efecto de segundo orden: los 16 ADRs se convirtieron en un borrador de wiki para todo el equipo en unos 25 minutos. → Transición: “Pero no todo cambió.”',
