@@ -1,0 +1,236 @@
+diff --git a/src/app/routes/presenter.tsx b/src/app/routes/presenter.tsx
+index f3b0c7d6c34c91fc04ce4620b8c3d32a61144a9e..881d9752cdeb5133661648c282b29b13710c7d79 100644
+--- a/src/app/routes/presenter.tsx
++++ b/src/app/routes/presenter.tsx
+@@ -5,6 +5,8 @@ import {
+   ChevronDown,
+   ChevronLeft,
+   ChevronRight,
++  Pause,
++  Play,
+   RotateCcw,
+   Square,
+   Sun,
+@@ -48,6 +50,11 @@ export function Presenter() {
+   // Local timer fallback — counts up from when the presenter window opened
+   // until the projection window publishes its actual `startedAt`.
+   const [localStart] = useState(() => Date.now());
++  // Presenter-owned timer controls. `timerStart` overrides the projection's
++  // `startedAt` once the presenter resets or resumes; `pausedAt` freezes the
++  // display while paused.
++  const [timerStart, setTimerStart] = useState<number | null>(null);
++  const [pausedAt, setPausedAt] = useState<number | null>(null);
+   const [hasProjection, setHasProjection] = useState(false);
+   const requestedRef = useRef(false);
+   const t = useLocale();
+@@ -160,7 +167,21 @@ export function Presenter() {
+   const index = Math.max(0, Math.min(total - 1, state?.index ?? 0));
+   const note = slide.notes?.[index];
+   const blackout = state?.blackout ?? null;
+-  const startedAt = state?.startedAt ?? localStart;
++  const startedAt = timerStart ?? state?.startedAt ?? localStart;
++  const togglePause = () => {
++    const now = Date.now();
++    if (pausedAt === null) {
++      setPausedAt(now);
++    } else {
++      setTimerStart(startedAt + (now - pausedAt));
++      setPausedAt(null);
++    }
++  };
++  const resetTimer = () => {
++    const now = Date.now();
++    setTimerStart(now);
++    setPausedAt((p) => (p === null ? null : now));
++  };
+   const stepIndex = Math.max(0, state?.stepIndex ?? 0);
+   const stepCount = Math.max(0, state?.stepCount ?? 0);
+ 
+@@ -204,6 +225,7 @@ export function Presenter() {
+         index={index}
+         total={total}
+         startedAt={startedAt}
++        pausedAt={pausedAt}
+         slideId={slideId}
+         slideTitle={slide.meta?.title ?? slideId}
+         connected={hasProjection}
+@@ -275,6 +297,9 @@ export function Presenter() {
+         onNext={goNext}
+         onBlackout={toggleBlack}
+         onWhiteout={toggleWhite}
++        paused={pausedAt !== null}
++        onTogglePause={togglePause}
++        onResetTimer={resetTimer}
+       />
+     </div>
+   );
+@@ -284,6 +309,7 @@ function PresenterTopBar({
+   index,
+   total,
+   startedAt,
++  pausedAt,
+   slideId,
+   slideTitle,
+   connected,
+@@ -292,6 +318,7 @@ function PresenterTopBar({
+   index: number;
+   total: number;
+   startedAt: number;
++  pausedAt: number | null;
+   slideId: string;
+   slideTitle: string;
+   connected: boolean;
+@@ -317,7 +344,7 @@ function PresenterTopBar({
+       </div>
+       <div className="flex items-center gap-6">
+         <Clock />
+-        <ElapsedClock startedAt={startedAt} />
++        <ElapsedClock startedAt={startedAt} pausedAt={pausedAt} />
+         <div className="font-mono text-[18px] tabular-nums">
+           <span className="text-foreground">{pad2(index + 1)}</span>
+           <span className="text-foreground/30"> / </span>
+@@ -498,6 +525,9 @@ function PresenterBottomBar({
+   onNext,
+   onBlackout,
+   onWhiteout,
++  paused,
++  onTogglePause,
++  onResetTimer,
+ }: {
+   index: number;
+   total: number;
+@@ -506,6 +536,9 @@ function PresenterBottomBar({
+   onNext: () => void;
+   onBlackout: () => void;
+   onWhiteout: () => void;
++  paused: boolean;
++  onTogglePause: () => void;
++  onResetTimer: () => void;
+ }) {
+   const t = useLocale();
+   return (
+@@ -534,10 +567,14 @@ function PresenterBottomBar({
+           <Sun className="size-4" /> {t.presenter.white}
+         </Button>
+         <Button
+-          variant="ghost"
+-          onClick={() => window.location.reload()}
+-          title={t.presenter.resetTimer}
++          variant={paused ? 'brand' : 'ghost'}
++          onClick={onTogglePause}
++          aria-pressed={paused}
+         >
++          {paused ? <Play className="size-4" /> : <Pause className="size-4" />}{' '}
++          {paused ? t.presenter.resume : t.presenter.pause}
++        </Button>
++        <Button variant="ghost" onClick={onResetTimer} title={t.presenter.resetTimer}>
+           <RotateCcw className="size-4" /> {t.presenter.reset}
+         </Button>
+       </div>
+@@ -669,14 +706,14 @@ function Clock() {
+   );
+ }
+ 
+-function ElapsedClock({ startedAt }: { startedAt: number }) {
++function ElapsedClock({ startedAt, pausedAt }: { startedAt: number; pausedAt: number | null }) {
+   const [now, setNow] = useState(() => Date.now());
+   const t = useLocale();
+   useEffect(() => {
+     const id = setInterval(() => setNow(Date.now()), 1000);
+     return () => clearInterval(id);
+   }, []);
+-  const elapsed = Math.max(0, Math.floor((now - startedAt) / 1000));
++  const elapsed = Math.max(0, Math.floor(((pausedAt ?? now) - startedAt) / 1000));
+   const h = Math.floor(elapsed / 3600);
+   const m = Math.floor((elapsed % 3600) / 60);
+   const s = elapsed % 60;
+@@ -684,7 +721,10 @@ function ElapsedClock({ startedAt }: { startedAt: number }) {
+   return (
+     <time
+       title={t.presenter.elapsed}
+-      className="font-mono text-[18px] tabular-nums text-foreground"
++      className={cn(
++        'font-mono text-[18px] tabular-nums text-foreground',
++        pausedAt !== null && 'animate-pulse text-muted-foreground',
++      )}
+     >
+       {text}
+     </time>
+diff --git a/src/locale/en.ts b/src/locale/en.ts
+index 39f48f148100e03586473f796394132ebb3116b9..708027268352cfbda1c0e7123b31d7a087da6b27 100644
+--- a/src/locale/en.ts
++++ b/src/locale/en.ts
+@@ -154,6 +154,8 @@ export const en: Locale = {
+     white: 'White',
+     reset: 'Reset',
+     resetTimer: 'Reset timer',
++    pause: 'Pause',
++    resume: 'Resume',
+     currentTime: 'Current time',
+     elapsed: 'Elapsed',
+     jump: 'Jump',
+diff --git a/src/locale/es.ts b/src/locale/es.ts
+index b2a348a8142289ce3641847be8a0c2fe12e787a9..b3dcad02f7216a12b6985faa5167725d2d350a81 100644
+--- a/src/locale/es.ts
++++ b/src/locale/es.ts
+@@ -156,6 +156,8 @@ export const es: Locale = {
+     white: 'Blanco',
+     reset: 'Reiniciar',
+     resetTimer: 'Reiniciar cronómetro',
++    pause: 'Pausar',
++    resume: 'Reanudar',
+     currentTime: 'Hora actual',
+     elapsed: 'Transcurrido',
+     jump: 'Ir a',
+diff --git a/src/locale/ja.ts b/src/locale/ja.ts
+index 3d12e4a1fc01210a625b5bf7a9c2d3c563c077b1..396c0af916b7b8b1f1ce148bcd97e42912174494 100644
+--- a/src/locale/ja.ts
++++ b/src/locale/ja.ts
+@@ -154,6 +154,8 @@ export const ja: Locale = {
+     white: '白',
+     reset: 'リセット',
+     resetTimer: 'タイマーをリセット',
++    pause: '一時停止',
++    resume: '再開',
+     currentTime: '現在時刻',
+     elapsed: '経過時間',
+     jump: 'ジャンプ',
+diff --git a/src/locale/types.ts b/src/locale/types.ts
+index 2ec62f4cd75b70b25859efb1cbc3b4ecf06ac445..42cd256373481a2deefe9bae15115ee767d256e8 100644
+--- a/src/locale/types.ts
++++ b/src/locale/types.ts
+@@ -155,6 +155,8 @@ export type Locale = {
+     white: string;
+     reset: string;
+     resetTimer: string;
++    pause: string;
++    resume: string;
+     currentTime: string;
+     elapsed: string;
+     jump: string;
+diff --git a/src/locale/zh-cn.ts b/src/locale/zh-cn.ts
+index bb67ed7bd15389eb5e74dce5cf17e5837e08f978..6f1a867e1de328f2a5b658d1439fb46b6c2aa4e9 100644
+--- a/src/locale/zh-cn.ts
++++ b/src/locale/zh-cn.ts
+@@ -153,6 +153,8 @@ export const zhCN: Locale = {
+     white: '白屏',
+     reset: '重置',
+     resetTimer: '重置计时器',
++    pause: '暂停',
++    resume: '继续',
+     currentTime: '当前时间',
+     elapsed: '已用时',
+     jump: '跳至',
+diff --git a/src/locale/zh-tw.ts b/src/locale/zh-tw.ts
+index 09468afe76163e8a29a1d43efc4c01da8245aada..3ef2c829e6c4735d5285bac4d919ef8ecac2af6d 100644
+--- a/src/locale/zh-tw.ts
++++ b/src/locale/zh-tw.ts
+@@ -153,6 +153,8 @@ export const zhTW: Locale = {
+     white: '白屏',
+     reset: '重設',
+     resetTimer: '重設計時器',
++    pause: '暫停',
++    resume: '繼續',
+     currentTime: '目前時間',
+     elapsed: '已耗時',
+     jump: '跳至',

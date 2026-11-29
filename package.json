@@ -24,5 +24,10 @@
     "@types/react-dom": "^19.3.0",
     "typescript": "7.0.2",
     "vite": "^8.3.4"
+  },
+  "pnpm": {
+    "patchedDependencies": {
+      "@open-slide/core@2.2.0": "patches/@open-slide__core@2.2.0.patch"
+    }
   }
 }

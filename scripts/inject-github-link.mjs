@@ -27,6 +27,10 @@ const style = `    <style data-site-github-link-style>
           border-color 140ms ease;
       }
 
+      .site-github-link[hidden] {
+        display: none;
+      }
+
       .site-github-link:hover {
         transform: translateY(-1px);
         background: #ffffff;
@@ -62,7 +66,26 @@ const link = `    <a ${marker} class="site-github-link" href="${repoUrl}" target
         <path d="M8 0C3.58 0 0 3.67 0 8.2c0 3.63 2.29 6.7 5.47 7.79.4.08.55-.18.55-.4 0-.19-.01-.84-.01-1.53-2.01.38-2.53-.5-2.69-.96-.09-.23-.48-.96-.82-1.15-.28-.15-.68-.53-.01-.54.63-.01 1.08.59 1.23.83.72 1.24 1.87.89 2.33.68.07-.53.28-.89.51-1.09-1.78-.21-3.64-.91-3.64-4.05 0-.89.31-1.63.82-2.2-.08-.21-.36-1.04.08-2.17 0 0 .67-.22 2.2.84A7.39 7.39 0 0 1 8 3.98c.68 0 1.36.09 2 .27 1.53-1.06 2.2-.84 2.2-.84.44 1.13.16 1.96.08 2.17.51.57.82 1.3.82 2.2 0 3.15-1.87 3.84-3.65 4.05.29.26.54.75.54 1.52 0 1.09-.01 1.97-.01 2.24 0 .22.15.48.55.4A8.12 8.12 0 0 0 16 8.2C16 3.67 12.42 0 8 0Z" />
       </svg>
       <span class="site-github-link__label">GitHub repository</span>
-    </a>`;
+    </a>
+    <script data-site-github-link-script>
+      (() => {
+        // The presenter view has its own bottom controls; keep the link off it.
+        const link = document.querySelector('[${marker}]');
+        const sync = () => {
+          link.hidden = location.pathname.split('/').filter(Boolean).pop() === 'presenter';
+        };
+        for (const method of ['pushState', 'replaceState']) {
+          const original = history[method];
+          history[method] = function (...args) {
+            const result = original.apply(this, args);
+            sync();
+            return result;
+          };
+        }
+        window.addEventListener('popstate', sync);
+        sync();
+      })();
+    </script>`;
 
 const html = await readFile(indexFile, 'utf8');
 
