@@ -546,30 +546,24 @@ const Contact: Page = () => (
   </div>
 );
 
-const whatIsItNotes = `Puntos clave:
-- Es un IDE, no solo un chat con IA
-- Los agentes son autónomos: planean, codean, ejecutan, prueban
-- Soporta múltiples proveedores de modelos`;
-
-const skillsNotes = `Puntos clave:
-- Paquetes de conocimiento reutilizables
-- Se cargan solo cuando son relevantes (ahorra contexto)
-- Agent Browser Skill es muy útil
-
-Tip: Mencionar que ASCII es genial para iterar UI rápido`;
-
 export const notes: (string | undefined)[] = [
   'Bienvenida y presentación personal.',
   `Preséntate brevemente:
 - Tu nombre
 - Tu rol en Netflix
 - Qué significa "Vibe coder"`,
-  whatIsItNotes,
-  whatIsItNotes,
+  `Puntos clave:
+- Es un IDE, no solo un chat con IA
+- Los agentes son autónomos: planean, codean, ejecutan, prueban
+- Soporta múltiples proveedores de modelos`,
+  `Puntos clave:
+- Así se siente el vibe coding: empiezas a la 1am y no puedes parar
+- Justo cuando te vas a dormir, te tienta a seguir
+- Antigravity es una buena puerta de entrada para experimentarlo`,
   `Puntos clave:
 - Editor View para trabajo hands-on
 - Manager Surface para orquestar múltiples agentes
-- Los boxes representan tareas/agentes ejecutándose
+- Todavía no soporta subagentes; se pueden simular con la Gemini CLI en modo headless
 
 Demostrar: Cómo se ven los agentes trabajando en paralelo`,
   `Puntos clave:
@@ -584,8 +578,16 @@ Demostrar: Escribir "/" y ver el autocompletado`,
 - Browser MCP viene integrado (útil pero lento)
 
 Mencionar: Preferencia personal por agent-browser skill`,
-  skillsNotes,
-  skillsNotes,
+  `Puntos clave:
+- Paquetes de conocimiento reutilizables
+- Se cargan solo cuando son relevantes (ahorra contexto)
+- Agent Browser Skill es muy útil
+
+Tip: Mencionar que ASCII es genial para iterar UI rápido`,
+  `Puntos clave:
+- SKILL.md es el único archivo obligatorio
+- Opcionales: scripts/, examples/ y resources/
+- El agente puede leer estos archivos al seguir las instrucciones del skill`,
   `Puntos clave:
 - Automatiza el navegador
 - Útil para testing, scraping, formularios
@@ -613,7 +615,7 @@ Este slide tiene mucha información - hablar despacio`,
   `Puntos clave:
 - Ser honesto sobre las limitaciones
 - El contexto no es transparente
-- La UX de agentes puede confundir
+- A veces los modelos fallan sin razón aparente
 
 Mensaje: El producto sigue mejorando`,
   `Mencionar:
