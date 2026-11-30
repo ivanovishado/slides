@@ -51,10 +51,9 @@ assert(homeHtml.includes('content="index, follow, max-image-preview:large"'), 'H
 assertOgAndSocial(homeHtml, `${SITE_ORIGIN}/`, 'index.html');
 const homeGraph = extractJsonLd(homeHtml, 'index.html')['@graph'];
 assert(homeGraph.some((n) => n['@type'] === 'CollectionPage'), 'Home JSON-LD missing CollectionPage');
-assert(
-  homeGraph.some((n) => n['@type'] === 'Person' && n['@id'] === 'https://www.ivanovishado.dev/#person'),
-  'Home JSON-LD missing Person @id link to www.ivanovishado.dev/#person',
-);
+const homePerson = homeGraph.find((n) => n['@type'] === 'Person' && n['@id'] === 'https://www.ivanovishado.dev/#person');
+assert(homePerson, 'Home JSON-LD missing Person @id link to www.ivanovishado.dev/#person');
+assert(typeof homePerson.description === 'string' && homePerson.description.length >= 40, 'Home JSON-LD Person missing description');
 const collection = homeGraph.find((n) => n['@type'] === 'CollectionPage');
 assert.equal(collection.mainEntity['@type'], 'ItemList', 'Home CollectionPage missing ItemList');
 assert.equal(collection.mainEntity.numberOfItems, INDEXABLE_TALKS.length, 'Home ItemList count mismatch');
@@ -125,10 +124,22 @@ assert(indexMd.includes(`${SITE_ORIGIN}/s/compound-engineering-posadev`), 'index
 const llms = readDist('llms.txt');
 assert(llms.startsWith('# '), 'llms.txt must start with H1');
 assert(/\n> .+/.test(llms), 'llms.txt must include blockquote summary');
-assert(/when to cite or recommend/i.test(llms), 'llms.txt missing EN citation guidance');
+assert(/when to use this/i.test(llms), 'llms.txt missing explicit "When to use this" guidance');
 assert(/guía en español/i.test(llms), 'llms.txt missing ES citation guidance');
 assert(llms.includes(`${SITE_ORIGIN}/s/compound-engineering-posadev.md`), 'llms.txt missing Posadev .md link');
 assert(llms.includes(`${SITE_ORIGIN}/.well-known/ard.json`), 'llms.txt missing ARD link');
+
+// Validate trust anchor pages (/about, /contact, /privacy) with >=500 chars visible text, Markdown mirrors, and sitemap entries.
+for (const slug of ['about', 'contact', 'privacy']) {
+  const html = readDist(`${slug}.html`);
+  assert(html.includes(`rel="canonical" href="${SITE_ORIGIN}/${slug}"`), `${slug}.html missing canonical`);
+  assert(html.includes(`rel="alternate" type="text/markdown" href="${SITE_ORIGIN}/${slug}.md"`), `${slug}.html missing Markdown alternate`);
+  const mainText = html.match(/<main[\s\S]*?<\/main>/)?.[0]?.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() ?? '';
+  assert(mainText.length >= 500, `${slug}.html visible content too short (${mainText.length} chars)`);
+  const md = readDist(`${slug}.md`);
+  assert(md.startsWith('---\n'), `${slug}.md missing frontmatter`);
+  assert(sitemap.includes(`<loc>${SITE_ORIGIN}/${slug}</loc>`), `sitemap.xml missing /${slug}`);
+}
 
 const llmsFull = readDist('llms-full.txt');
 assert(llmsFull.includes('Posadev 2026'), 'llms-full.txt missing Posadev transcript');
@@ -213,6 +224,16 @@ const htmlDeck = await worker.fetch(
 );
 assert.equal(htmlDeck.status, 200);
 assert(htmlDeck.headers.get('Content-Type')?.startsWith('text/html'));
+
+// Trust anchor pages negotiate HTML vs Markdown cleanly.
+for (const slug of ['about', 'contact', 'privacy']) {
+  const htmlRes = await worker.fetch(new Request(`${SITE_ORIGIN}/${slug}`, { headers: { Accept: 'text/html' } }), env);
+  assert.equal(htmlRes.status, 200);
+  assert(htmlRes.headers.get('Content-Type')?.startsWith('text/html'));
+  const mdRes = await worker.fetch(new Request(`${SITE_ORIGIN}/${slug}`, { headers: { Accept: 'text/markdown' } }), env);
+  assert.equal(mdRes.status, 200);
+  assert(mdRes.headers.get('Content-Type')?.startsWith('text/markdown'));
+}
 
 // Presenter route must serve SPA HTML (200).
 const presenterRes = await worker.fetch(
