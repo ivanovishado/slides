@@ -5,12 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "open-slide dev",
-    "build": "open-slide build",
+    "build": "open-slide build && node scripts/inject-github-link.mjs && node scripts/generate-seo-pages.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "biome lint .",
     "format": "biome format --write .",
-    "check": "npm run typecheck && npm run lint",
+    "check": "pnpm typecheck && pnpm lint",
+    "check:seo": "node scripts/check-seo.mjs",
     "preview": "open-slide preview",
+    "preview:worker": "node scripts/serve-worker.mjs",
     "sync:skills": "open-slide sync:skills"
   },
   "dependencies": {

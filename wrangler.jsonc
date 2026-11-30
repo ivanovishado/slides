@@ -1,0 +1,29 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "ivanovishado-slides",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-25",
+  "workers_dev": false,
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "talks.ivanovishado.dev/*", "zone_id": "4182653a07a8b9def933953ba15912d7" }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": [
+      "/",
+      "/index.html",
+      "/index.md",
+      "/s/*",
+      "/llms.txt",
+      "/llms-full.txt",
+      "/sitemap.md",
+      "/.well-known/*",
+      "/mcp",
+      "/mcp/*"
+    ]
+  }
+}

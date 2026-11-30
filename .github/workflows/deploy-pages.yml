@@ -1,8 +1,6 @@
-name: Deploy slides to GitHub Pages
+name: Deploy slides to GitHub Pages (manual fallback)
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -24,17 +22,14 @@ jobs:
           version: 9
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm build
-      - run: node scripts/inject-github-link.mjs
-      - name: Add SPA fallback
-        run: cp dist/index.html dist/404.html
-      - run: node scripts/generate-seo-pages.mjs
+      - run: node scripts/check-seo.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
