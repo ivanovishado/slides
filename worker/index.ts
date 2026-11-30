@@ -561,6 +561,20 @@ export default {
       if (htmlRes.ok) return serveHtml(htmlRes, isHead, '/index.md', 200);
     }
 
+    // Standalone trust anchor pages (/about, /privacy).
+    if (norm === '/about' || norm === '/about.html' || norm === '/privacy' || norm === '/privacy.html') {
+      const slug = norm.startsWith('/about') ? 'about' : 'privacy';
+      const canonicalUrl = `${SITE_ORIGIN}/${slug}`;
+      if (wantsMarkdown(request)) {
+        const mdRes = await serveMarkdown(env, url.origin, `/${slug}.md`, 200, isHead, canonicalUrl);
+        if (mdRes) return mdRes;
+      }
+      const htmlRes = await env.ASSETS.fetch(
+        new Request(new URL(`/${slug}.html`, url.origin), { method: request.method }),
+      );
+      if (htmlRes.ok) return serveHtml(htmlRes, isHead, `/${slug}.md`, 200);
+    }
+
     // Presenter route: /s/<id>/presenter — always serve SPA shell HTML for valid decks.
     const presenterMatch = norm.match(/^\/s\/([^/]+)\/presenter$/);
     if (presenterMatch?.[1] && TALK_BY_ID[presenterMatch[1]]) {
