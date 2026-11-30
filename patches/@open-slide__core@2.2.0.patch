@@ -1,5 +1,5 @@
 diff --git a/src/app/routes/presenter.tsx b/src/app/routes/presenter.tsx
-index f3b0c7d6c34c91fc04ce4620b8c3d32a61144a9e..881d9752cdeb5133661648c282b29b13710c7d79 100644
+index f3b0c7d6c34c91fc04ce4620b8c3d32a61144a9e..4423076aa2206a975e9c1f963ff02b3de3b56b84 100644
 --- a/src/app/routes/presenter.tsx
 +++ b/src/app/routes/presenter.tsx
 @@ -5,6 +5,8 @@ import {
@@ -16,10 +16,10 @@ index f3b0c7d6c34c91fc04ce4620b8c3d32a61144a9e..881d9752cdeb5133661648c282b29b13
    // until the projection window publishes its actual `startedAt`.
    const [localStart] = useState(() => Date.now());
 +  // Presenter-owned timer controls. `timerStart` overrides the projection's
-+  // `startedAt` once the presenter resets or resumes; `pausedAt` freezes the
-+  // display while paused.
++  // `startedAt` once the presenter resets or resumes; `pausedElapsed` stores
++  // the frozen duration so a late projection handshake can't move it.
 +  const [timerStart, setTimerStart] = useState<number | null>(null);
-+  const [pausedAt, setPausedAt] = useState<number | null>(null);
++  const [pausedElapsed, setPausedElapsed] = useState<number | null>(null);
    const [hasProjection, setHasProjection] = useState(false);
    const requestedRef = useRef(false);
    const t = useLocale();
@@ -31,17 +31,17 @@ index f3b0c7d6c34c91fc04ce4620b8c3d32a61144a9e..881d9752cdeb5133661648c282b29b13
 +  const startedAt = timerStart ?? state?.startedAt ?? localStart;
 +  const togglePause = () => {
 +    const now = Date.now();
-+    if (pausedAt === null) {
-+      setPausedAt(now);
++    if (pausedElapsed === null) {
++      setPausedElapsed(now - startedAt);
 +    } else {
-+      setTimerStart(startedAt + (now - pausedAt));
-+      setPausedAt(null);
++      setTimerStart(now - pausedElapsed);
++      setPausedElapsed(null);
 +    }
 +  };
 +  const resetTimer = () => {
 +    const now = Date.now();
 +    setTimerStart(now);
-+    setPausedAt((p) => (p === null ? null : now));
++    setPausedElapsed((p) => (p === null ? null : 0));
 +  };
    const stepIndex = Math.max(0, state?.stepIndex ?? 0);
    const stepCount = Math.max(0, state?.stepCount ?? 0);
@@ -50,7 +50,7 @@ index f3b0c7d6c34c91fc04ce4620b8c3d32a61144a9e..881d9752cdeb5133661648c282b29b13
          index={index}
          total={total}
          startedAt={startedAt}
-+        pausedAt={pausedAt}
++        pausedElapsed={pausedElapsed}
          slideId={slideId}
          slideTitle={slide.meta?.title ?? slideId}
          connected={hasProjection}
@@ -58,7 +58,7 @@ index f3b0c7d6c34c91fc04ce4620b8c3d32a61144a9e..881d9752cdeb5133661648c282b29b13
          onNext={goNext}
          onBlackout={toggleBlack}
          onWhiteout={toggleWhite}
-+        paused={pausedAt !== null}
++        paused={pausedElapsed !== null}
 +        onTogglePause={togglePause}
 +        onResetTimer={resetTimer}
        />
@@ -68,7 +68,7 @@ index f3b0c7d6c34c91fc04ce4620b8c3d32a61144a9e..881d9752cdeb5133661648c282b29b13
    index,
    total,
    startedAt,
-+  pausedAt,
++  pausedElapsed,
    slideId,
    slideTitle,
    connected,
@@ -76,7 +76,7 @@ index f3b0c7d6c34c91fc04ce4620b8c3d32a61144a9e..881d9752cdeb5133661648c282b29b13
    index: number;
    total: number;
    startedAt: number;
-+  pausedAt: number | null;
++  pausedElapsed: number | null;
    slideId: string;
    slideTitle: string;
    connected: boolean;
@@ -85,7 +85,7 @@ index f3b0c7d6c34c91fc04ce4620b8c3d32a61144a9e..881d9752cdeb5133661648c282b29b13
        <div className="flex items-center gap-6">
          <Clock />
 -        <ElapsedClock startedAt={startedAt} />
-+        <ElapsedClock startedAt={startedAt} pausedAt={pausedAt} />
++        <ElapsedClock startedAt={startedAt} pausedElapsed={pausedElapsed} />
          <div className="font-mono text-[18px] tabular-nums">
            <span className="text-foreground">{pad2(index + 1)}</span>
            <span className="text-foreground/30"> / </span>
@@ -127,31 +127,39 @@ index f3b0c7d6c34c91fc04ce4620b8c3d32a61144a9e..881d9752cdeb5133661648c282b29b13
            <RotateCcw className="size-4" /> {t.presenter.reset}
          </Button>
        </div>
-@@ -669,14 +706,14 @@ function Clock() {
+@@ -669,14 +706,20 @@ function Clock() {
    );
  }
  
 -function ElapsedClock({ startedAt }: { startedAt: number }) {
-+function ElapsedClock({ startedAt, pausedAt }: { startedAt: number; pausedAt: number | null }) {
-   const [now, setNow] = useState(() => Date.now());
+-  const [now, setNow] = useState(() => Date.now());
++function ElapsedClock({
++  startedAt,
++  pausedElapsed,
++}: {
++  startedAt: number;
++  pausedElapsed: number | null;
++}) {
++  const [, setTick] = useState(0);
    const t = useLocale();
    useEffect(() => {
-     const id = setInterval(() => setNow(Date.now()), 1000);
+-    const id = setInterval(() => setNow(Date.now()), 1000);
++    const id = setInterval(() => setTick((n) => n + 1), 1000);
      return () => clearInterval(id);
    }, []);
 -  const elapsed = Math.max(0, Math.floor((now - startedAt) / 1000));
-+  const elapsed = Math.max(0, Math.floor(((pausedAt ?? now) - startedAt) / 1000));
++  const elapsed = Math.max(0, Math.floor((pausedElapsed ?? Date.now() - startedAt) / 1000));
    const h = Math.floor(elapsed / 3600);
    const m = Math.floor((elapsed % 3600) / 60);
    const s = elapsed % 60;
-@@ -684,7 +721,10 @@ function ElapsedClock({ startedAt }: { startedAt: number }) {
+@@ -684,7 +727,10 @@ function ElapsedClock({ startedAt }: { startedAt: number }) {
    return (
      <time
        title={t.presenter.elapsed}
 -      className="font-mono text-[18px] tabular-nums text-foreground"
 +      className={cn(
 +        'font-mono text-[18px] tabular-nums text-foreground',
-+        pausedAt !== null && 'animate-pulse text-muted-foreground',
++        pausedElapsed !== null && 'animate-pulse text-muted-foreground',
 +      )}
      >
        {text}
