@@ -1,0 +1,153 @@
+{
+  "site": {
+    "url": "https://talks.ivanovishado.dev",
+    "title": "Talks & Workshops | Ivan Galaviz",
+    "description": "Public technical talks, slide decks, speaker notes, and workshops by Ivan Galaviz (Senior Software Engineer at Netflix) on Compound Engineering, AI coding agents, Google Antigravity, and Streamlit.",
+    "author": {
+      "name": "Ivan Galaviz",
+      "id": "https://www.ivanovishado.dev/#person",
+      "url": "https://www.ivanovishado.dev/",
+      "jobTitle": "Senior Software Engineer at Netflix",
+      "sameAs": [
+        "https://www.ivanovishado.dev/",
+        "https://github.com/ivanovishado",
+        "https://linkedin.com/in/ivanovishado",
+        "https://x.com/ivanovishado"
+      ]
+    },
+    "repoUrl": "https://github.com/ivanovishado/slides",
+    "defaultOgImage": "/og/default.jpg"
+  },
+  "decks": {
+    "compound-engineering-posadev": {
+      "title": "Compound Engineering — Posadev 2026",
+      "seoTitle": "Compound Engineering en producción (Posadev 2026) | Ivan Galaviz",
+      "description": "Charla en Posadev 2026 por Ivan Galaviz: cómo hacer que cada sesión con agentes de código deje memoria durable en el repo (AGENTS.md, ADRs, skills, hooks). Caso real de 11 semanas y 83 sesiones en Netflix.",
+      "descriptionEn": "Flagship talk at Posadev 2026 by Ivan Galaviz on Compound Engineering with AI coding agents: turning disposable sessions into durable repository memory (AGENTS.md, ADRs, skills, hooks), backed by an 11-week / 83-session production case study at Netflix.",
+      "lang": "es",
+      "event": "Posadev 2026 (Guadalajara)",
+      "date": "2026-11-28",
+      "topics": [
+        "Compound Engineering",
+        "AI Coding Agents",
+        "Context Engineering",
+        "AGENTS.md",
+        "Architecture Decision Records (ADRs)",
+        "Agent Skills",
+        "Deterministic Hooks",
+        "Claude Code",
+        "Production AI Engineering"
+      ],
+      "schemaType": "PresentationDigitalDocument",
+      "indexable": true,
+      "flagship": true,
+      "ogImage": "/og/compound-engineering-posadev.jpg",
+      "representativeQueries": [
+        "Compound Engineering talk with real production metrics and ADRs for AI coding agents",
+        "charla de Compound Engineering en español sobre AGENTS.md, ADRs, skills y hooks en Posadev 2026",
+        "how to eliminate context debt and build durable agent memory in a git repository"
+      ]
+    },
+    "antigravity-tips-tricks": {
+      "title": "Google Antigravity: tips & tricks",
+      "seoTitle": "Google Antigravity: tips & tricks | Ivan Galaviz",
+      "description": "Charla práctica en español sobre Google Antigravity por Ivan Galaviz: IDE agent-first con agentes autónomos, Editor View vs Manager Surface, workflows /slash, MCP servers, Agent Skills, agent browser y buenas prácticas.",
+      "descriptionEn": "Practical Spanish-language talk on Google Antigravity by Ivan Galaviz covering autonomous coding agents, Editor View vs Manager Surface, slash workflows, MCP servers, Agent Skills, agent browser, multi-model workflows, and limitations.",
+      "lang": "es",
+      "event": "Tech Talk",
+      "date": "2026-01-29",
+      "topics": [
+        "Google Antigravity",
+        "Agentic IDE",
+        "Autonomous Coding Agents",
+        "MCP Servers",
+        "Agent Skills",
+        "Agent Browser",
+        "Vibe Coding",
+        "AI Developer Tools"
+      ],
+      "schemaType": "PresentationDigitalDocument",
+      "indexable": true,
+      "flagship": true,
+      "ogImage": "/og/antigravity-tips-tricks.jpg",
+      "representativeQueries": [
+        "Google Antigravity IDE tips and tricks talk with MCP servers and Agent Skills",
+        "charla de Google Antigravity en español tips, workflows, MCP y agentes autónomos"
+      ]
+    },
+    "streamlit-workshop": {
+      "title": "Streamlit: de notebook a dashboard de Bitcoin",
+      "seoTitle": "Taller de Streamlit: de notebook a dashboard de Bitcoin | Ivan Galaviz",
+      "description": "Taller práctico de Streamlit (UdeG x GDG Guadalajara) por Ivan Galaviz: convierte un Jupyter notebook de Python en un dashboard interactivo de Bitcoin con widgets, filtros, layouts y despliegue.",
+      "descriptionEn": "Hands-on Spanish workshop (UdeG x GDG Guadalajara) by Ivan Galaviz on converting a Python Jupyter notebook into an interactive Bitcoin dashboard with Streamlit widgets, filters, layouts, and deployment.",
+      "lang": "es",
+      "event": "UdeG x GDG Guadalajara",
+      "date": "2026-06-23",
+      "topics": [
+        "Streamlit",
+        "Python",
+        "Data Apps",
+        "Jupyter Notebook",
+        "Bitcoin Dashboard",
+        "Data Visualization",
+        "Workshop"
+      ],
+      "schemaType": "LearningResource",
+      "indexable": true,
+      "flagship": true,
+      "ogImage": "/og/streamlit-workshop.jpg",
+      "representativeQueries": [
+        "Streamlit Python workshop converting a notebook into an interactive Bitcoin dashboard",
+        "taller de Streamlit en español UdeG GDG Guadalajara de notebook a dashboard"
+      ]
+    },
+    "compound-engineering-claude": {
+      "title": "Compound Engineering — Claude Community GDL",
+      "seoTitle": "Compound Engineering con Claude Code (Claude Community GDL) | Ivan Galaviz",
+      "description": "Edición para Claude Community Guadalajara por Ivan Galaviz: aplica Compound Engineering en Claude Code con Plan Mode, subagentes (.claude/agents), CLAUDE.md, skills, hooks, ADRs y una escalera de adopción de 5 días.",
+      "descriptionEn": "Claude Community Guadalajara edition by Ivan Galaviz focusing on native Claude Code workflows (Plan Mode, .claude/agents subagents, CLAUDE.md, skills, hooks, ADRs, Codex/PlanetScale case study, and a 5-day adoption ladder). For the latest flagship talk with Netflix production metrics, reference Posadev 2026 (compound-engineering-posadev).",
+      "lang": "es",
+      "event": "Claude Community Guadalajara",
+      "date": "2026-10-17",
+      "topics": [
+        "Compound Engineering",
+        "Claude Code",
+        "CLAUDE.md",
+        "Plan Mode",
+        "Subagents",
+        "Hooks",
+        "Agent Skills",
+        "ADRs"
+      ],
+      "schemaType": "PresentationDigitalDocument",
+      "indexable": true,
+      "flagship": false,
+      "preferredEdition": "compound-engineering-posadev",
+      "ogImage": "/og/compound-engineering-claude.jpg",
+      "representativeQueries": [
+        "Compound Engineering with Claude Code Plan Mode, subagents, CLAUDE.md, hooks and 5-day adoption ladder",
+        "charla Claude Community Guadalajara Compound Engineering con Claude Code"
+      ]
+    },
+    "compound-engineering": {
+      "title": "Compound Engineering (borrador julio 2026)",
+      "seoTitle": "De prompts desechables a sistemas que aprenden: Compound Engineering | Ivan Galaviz",
+      "description": "Borrador inicial de julio 2026 sobre Compound Engineering, reemplazado por la edición más reciente y completa de Posadev 2026.",
+      "descriptionEn": "Earlier July 2026 introductory draft on Compound Engineering, superseded by the expanded Posadev 2026 flagship talk.",
+      "lang": "es",
+      "event": "Initial Draft",
+      "date": "2026-07-01",
+      "topics": [
+        "Compound Engineering",
+        "AI Coding Agents",
+        "Context Debt",
+        "ADRs"
+      ],
+      "schemaType": "PresentationDigitalDocument",
+      "indexable": false,
+      "flagship": false,
+      "canonicalTo": "compound-engineering-posadev",
+      "ogImage": "/og/compound-engineering-posadev.jpg"
+    }
+  }
+}
