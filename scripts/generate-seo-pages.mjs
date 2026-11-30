@@ -258,7 +258,7 @@ function buildHomeStaticHtml(talkRecords) {
   <header>
     <h1>${escapeHtml(SITE_META.title)}</h1>
     <p>${escapeHtml(SITE_META.description)}</p>
-    <p>By <a href="${HOME_ORIGIN}/">${escapeHtml(AUTHOR.name)}</a> (${escapeHtml(AUTHOR.jobTitle)}) &middot; <a href="/about">About</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="/index.md">Markdown index</a> &middot; <a href="${REPO_URL}">GitHub</a></p>
+    <p>By <a href="${HOME_ORIGIN}/">${escapeHtml(AUTHOR.name)}</a> (${escapeHtml(AUTHOR.jobTitle)}) &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="/index.md">Markdown index</a> &middot; <a href="${REPO_URL}">GitHub</a></p>
   </header>
   <section aria-label="Talks and workshops">
     <ol>
@@ -366,7 +366,7 @@ function buildStandalonePageHtml({ slug, title, description, bodyHtml, siteLastM
     '@graph': [
       buildPersonNode(),
       {
-        '@type': slug === 'about' ? 'AboutPage' : 'WebPage',
+        '@type': slug === 'about' ? 'AboutPage' : slug === 'contact' ? 'ContactPage' : 'WebPage',
         '@id': `${canonicalUrl}#page`,
         url: canonicalUrl,
         name: title,
@@ -425,6 +425,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <nav aria-label="Site navigation">
         <a href="/">Talks &amp; Workshops</a>
         <a href="/about">About</a>
+        <a href="/contact">Contact</a>
         <a href="/privacy">Privacy</a>
         <a href="${HOME_ORIGIN}/">Portfolio</a>
         <a href="${REPO_URL}" rel="noopener noreferrer">GitHub</a>
@@ -492,6 +493,61 @@ function buildAboutArtifacts(siteLastMod) {
 
   return {
     html: buildStandalonePageHtml({ slug: 'about', title, description, bodyHtml, siteLastMod }),
+    md,
+  };
+}
+
+function buildContactArtifacts(siteLastMod) {
+  const title = `Contact | ${SITE_META.title}`;
+  const description =
+    'Contact Ivan Galaviz for speaking invitations, technical workshops, slide corrections, 1-on-1 engineering mentorship, or engineering inquiries.';
+
+  const bodyHtml = `<h1>Contact Ivan Galaviz</h1>
+      <p>Have a question about a talk on <strong>talks.ivanovishado.dev</strong>, want to invite <a href="${HOME_ORIGIN}/">Ivan Galaviz</a> to speak at your conference, meetup, or university, or spotted a correction in one of the slide decks? Reach out directly through any of the channels below.</p>
+      <h2>Direct Channels</h2>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:${AUTHOR.email}">${AUTHOR.email}</a> — best for speaking invitations, workshop proposals, press, and engineering inquiries (English or Spanish).</li>
+        <li><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/ivanovishado" rel="noopener noreferrer">linkedin.com/in/ivanovishado</a></li>
+        <li><strong>GitHub:</strong> <a href="https://github.com/ivanovishado" rel="noopener noreferrer">github.com/ivanovishado</a> (source repo for these decks: <a href="${REPO_URL}" rel="noopener noreferrer">ivanovishado/slides</a>)</li>
+        <li><strong>X:</strong> <a href="https://x.com/ivanovishado" rel="noopener noreferrer">x.com/ivanovishado</a></li>
+      </ul>
+      <h2>Speaking &amp; Workshop Topics</h2>
+      <p>Available for talks and hands-on workshops in English or Spanish covering Compound Engineering, production AI coding agents (AGENTS.md, ADRs, skills, deterministic hooks), MCP servers, distributed systems, and developer tooling. Please include event dates, location or remote format, audience background, and session length in your note.</p>
+      <h2>Mentorship &amp; Recruiting</h2>
+      <p>For 1-on-1 software and AI engineering mentorship (English or Spanish, Google Meet), visit <a href="${HOME_ORIGIN}/mentorship/">www.ivanovishado.dev/mentorship/</a>. For Senior/Staff engineering roles or selective independent technical advisory, see <a href="${HOME_ORIGIN}/resume/">www.ivanovishado.dev/resume/</a>.</p>`;
+
+  const md = [
+    '---',
+    `title: ${JSON.stringify(title)}`,
+    `description: ${JSON.stringify(description)}`,
+    `canonical_url: ${JSON.stringify(`${SITE_ORIGIN}/contact`)}`,
+    'language: "en, es"',
+    `last_updated: ${JSON.stringify(siteLastMod)}`,
+    `author: ${JSON.stringify(AUTHOR.name)}`,
+    '---',
+    '',
+    '# Contact Ivan Galaviz',
+    '',
+    `For speaking invitations, technical workshops, questions about talks on **talks.ivanovishado.dev**, or slide corrections, reach out in English or Spanish:`,
+    '',
+    `- **Email:** [${AUTHOR.email}](mailto:${AUTHOR.email})`,
+    '- **LinkedIn:** [https://linkedin.com/in/ivanovishado](https://linkedin.com/in/ivanovishado)',
+    `- **GitHub:** [https://github.com/ivanovishado](https://github.com/ivanovishado) (slides repo: [${REPO_URL}](${REPO_URL}))`,
+    '- **X:** [https://x.com/ivanovishado](https://x.com/ivanovishado)',
+    '',
+    '## Speaking & Workshop Topics',
+    '',
+    'Compound Engineering, production AI coding agents (AGENTS.md, ADRs, skills, deterministic hooks), MCP servers, distributed systems, and Python/Streamlit developer tooling. Include event dates, location or remote format, audience level, and talk duration when writing.',
+    '',
+    '## Mentorship & Recruiting',
+    '',
+    `- **1-on-1 Software & AI Mentorship:** [${HOME_ORIGIN}/mentorship/](${HOME_ORIGIN}/mentorship/)`,
+    `- **Senior/Staff Resume & Selective Advisory:** [${HOME_ORIGIN}/resume/](${HOME_ORIGIN}/resume/)`,
+    '',
+  ].join('\n');
+
+  return {
+    html: buildStandalonePageHtml({ slug: 'contact', title, description, bodyHtml, siteLastMod }),
     md,
   };
 }
@@ -720,6 +776,7 @@ ${secondary
 ## Author, Trust & Portfolio
 
 - [About talks.ivanovishado.dev](${SITE_ORIGIN}/about) ([Markdown](${SITE_ORIGIN}/about.md)): Speaker bio, slide attribution policy, and speaking contact (${AUTHOR.email})
+- [Contact](${SITE_ORIGIN}/contact) ([Markdown](${SITE_ORIGIN}/contact.md)): Speaking invitations, workshop inquiries, and direct contact (${AUTHOR.email})
 - [Privacy Policy](${SITE_ORIGIN}/privacy) ([Markdown](${SITE_ORIGIN}/privacy.md)): No tracking cookies, Cloudflare Workers static hosting, and contact details
 - [Ivan Galaviz Portfolio](${HOME_ORIGIN}/): Main portfolio, case studies, resume, and mentorship
 - [Portfolio llms.txt](${HOME_ORIGIN}/llms.txt): Agent guide for recruiting, resume, and 1-on-1 mentorship
@@ -737,6 +794,7 @@ Every HTML page supports \`Accept: text/markdown\` content negotiation at its ca
 
 - [Talks & Workshops Home](${SITE_ORIGIN}/) ([Markdown](${SITE_ORIGIN}/index.md) · [Agent mode](${SITE_ORIGIN}/?mode=agent)) — Archive of public talks and workshops by Ivan Galaviz.
 - [About](${SITE_ORIGIN}/about) ([Markdown](${SITE_ORIGIN}/about.md)) — Speaker background, attribution policy, and contact details.
+- [Contact](${SITE_ORIGIN}/contact) ([Markdown](${SITE_ORIGIN}/contact.md)) — Speaking invitations, workshop inquiries, and direct channels.
 - [Privacy](${SITE_ORIGIN}/privacy) ([Markdown](${SITE_ORIGIN}/privacy.md)) — Zero tracking cookies and Cloudflare Workers hosting policy.
 
 ## Indexable Talks & Workshops
@@ -887,10 +945,14 @@ const html404 = injectHeadAndShell(baseHtml, {
 await writeDist('404.html', html404);
 await writeDist('404.md', buildNotFoundMd());
 
-// 2b. Write standalone trust anchor pages (/about, /privacy) + Markdown mirrors.
+// 2b. Write standalone trust anchor pages (/about, /contact, /privacy) + Markdown mirrors.
 const about = buildAboutArtifacts(siteLastMod);
 await writeDist('about.html', about.html);
 await writeDist('about.md', about.md);
+
+const contact = buildContactArtifacts(siteLastMod);
+await writeDist('contact.html', contact.html);
+await writeDist('contact.md', contact.md);
 
 const privacy = buildPrivacyArtifacts(siteLastMod);
 await writeDist('privacy.html', privacy.html);
@@ -923,6 +985,7 @@ for (const { talk, extracted, lastMod } of talkRecords) {
 const sitemapEntries = [
   { loc: `${SITE_ORIGIN}/`, lastmod: siteLastMod, priority: '1.0' },
   { loc: `${SITE_ORIGIN}/about`, lastmod: siteLastMod, priority: '0.5' },
+  { loc: `${SITE_ORIGIN}/contact`, lastmod: siteLastMod, priority: '0.5' },
   { loc: `${SITE_ORIGIN}/privacy`, lastmod: siteLastMod, priority: '0.3' },
   ...talkRecords
     .filter((r) => r.talk.indexable)

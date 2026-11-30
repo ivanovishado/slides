@@ -561,9 +561,16 @@ export default {
       if (htmlRes.ok) return serveHtml(htmlRes, isHead, '/index.md', 200);
     }
 
-    // Standalone trust anchor pages (/about, /privacy).
-    if (norm === '/about' || norm === '/about.html' || norm === '/privacy' || norm === '/privacy.html') {
-      const slug = norm.startsWith('/about') ? 'about' : 'privacy';
+    // Standalone trust anchor pages (/about, /contact, /privacy).
+    if (
+      norm === '/about' ||
+      norm === '/about.html' ||
+      norm === '/contact' ||
+      norm === '/contact.html' ||
+      norm === '/privacy' ||
+      norm === '/privacy.html'
+    ) {
+      const slug = norm.startsWith('/about') ? 'about' : norm.startsWith('/contact') ? 'contact' : 'privacy';
       const canonicalUrl = `${SITE_ORIGIN}/${slug}`;
       if (wantsMarkdown(request)) {
         const mdRes = await serveMarkdown(env, url.origin, `/${slug}.md`, 200, isHead, canonicalUrl);

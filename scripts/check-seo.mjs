@@ -129,8 +129,8 @@ assert(/guía en español/i.test(llms), 'llms.txt missing ES citation guidance')
 assert(llms.includes(`${SITE_ORIGIN}/s/compound-engineering-posadev.md`), 'llms.txt missing Posadev .md link');
 assert(llms.includes(`${SITE_ORIGIN}/.well-known/ard.json`), 'llms.txt missing ARD link');
 
-// Validate trust anchor pages (/about, /privacy) with >=500 chars visible text, Markdown mirrors, and sitemap entries.
-for (const slug of ['about', 'privacy']) {
+// Validate trust anchor pages (/about, /contact, /privacy) with >=500 chars visible text, Markdown mirrors, and sitemap entries.
+for (const slug of ['about', 'contact', 'privacy']) {
   const html = readDist(`${slug}.html`);
   assert(html.includes(`rel="canonical" href="${SITE_ORIGIN}/${slug}"`), `${slug}.html missing canonical`);
   assert(html.includes(`rel="alternate" type="text/markdown" href="${SITE_ORIGIN}/${slug}.md"`), `${slug}.html missing Markdown alternate`);
@@ -226,7 +226,7 @@ assert.equal(htmlDeck.status, 200);
 assert(htmlDeck.headers.get('Content-Type')?.startsWith('text/html'));
 
 // Trust anchor pages negotiate HTML vs Markdown cleanly.
-for (const slug of ['about', 'privacy']) {
+for (const slug of ['about', 'contact', 'privacy']) {
   const htmlRes = await worker.fetch(new Request(`${SITE_ORIGIN}/${slug}`, { headers: { Accept: 'text/html' } }), env);
   assert.equal(htmlRes.status, 200);
   assert(htmlRes.headers.get('Content-Type')?.startsWith('text/html'));
