@@ -19,6 +19,8 @@ You are authoring **slides** in this repo. Every slide is arbitrary React code t
 - **Resolving "this page" / "this element"** — when the user references the current slide or selection without naming it, consult the `current-slide` skill. It reads the dev server's `node_modules/.open-slide/current.json` to find which slide, page, and inspector-picked element they mean.
 - **Any other slide edit** — read the `slide-authoring` skill before writing. It is the technical reference for everything inside `slides/<id>/`: file contract, the 1920×1080 canvas, type scale, palette, layout, assets, self-review checklist, and anti-patterns. `create-slide` and `apply-comments` both defer to it for the *how*.
 
+- **Applying SEO & agentic discovery to a new or updated deck** — use the `talk-seo` skill. It covers `talks.meta.json`, duplicate-deck canonical/noindex policy, capturing a `1200×630` Cover OG image, verifying Markdown/JSON-LD/ARD/MCP outputs, and optional homepage cross-linking.
+
 Keep this file short: hard rules only. All deeper guidance lives in the skills above.
 
 ## Updating skills
