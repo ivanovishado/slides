@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -75,8 +76,31 @@ for (const talk of ALL_TALKS) {
     assert(sitemap.includes(`<loc>${talk.url}</loc>`), `sitemap.xml missing indexable talk ${talk.id}`);
     const block = sitemap.match(new RegExp(`<loc>${talk.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>\\s*<lastmod>(\\d{4}-\\d{2}-\\d{2})</lastmod>`));
     assert(block?.[1], `sitemap.xml missing YYYY-MM-DD lastmod for ${talk.id}`);
+    const lastChange = execFileSync('git', ['log', '-1', '--format=%cI', '--', `slides/${talk.id}`], { encoding: 'utf8' }).slice(0, 10);
+    assert(block[1] >= lastChange && block[1] <= new Date().toISOString().slice(0, 10), `Invalid sitemap date for ${talk.id}`);
   } else {
     assert(!sitemap.includes(`<loc>${talk.url}</loc>`), `sitemap.xml must exclude noindex talk ${talk.id}`);
+  }
+}
+
+const pages = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
+const titles = new Set();
+const descriptions = new Set();
+for (const url of pages) {
+  const path = new URL(url).pathname;
+  const html = readDist(path === '/' ? 'index.html' : `${path.slice(1)}.html`);
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert(title && !titles.has(title), `Missing or duplicate title on ${path}`);
+  assert(description && !descriptions.has(description), `Missing or duplicate description on ${path}`);
+  titles.add(title);
+  descriptions.add(description);
+  assert.equal(html.match(/<h1\b/g)?.length, 1, path);
+  assert(html.includes(`rel="canonical" href="${url}"`), path);
+  for (const [, href] of html.matchAll(/<a\b[^>]* href="([^"]+)"/g)) {
+    const link = new URL(href, url);
+    if (link.origin !== SITE_ORIGIN) continue;
+    assert(pages.has(link.origin + link.pathname) || existsSync(resolve(distDir, link.pathname.slice(1))), `${path} → ${href}`);
   }
 }
 
@@ -96,6 +120,13 @@ for (const talk of ALL_TALKS) {
   const docNode = graph.find((n) => n['@type'] === talk.schemaType);
   assert(docNode, `Deck ${talk.id} missing JSON-LD @type=${talk.schemaType}`);
   assert.equal(docNode.author?.['@id'], 'https://www.ivanovishado.dev/#person', `Deck ${talk.id} author must link to #person`);
+
+  assert(talk.summary && deckHtml.includes(talk.summary), `Missing summary for ${talk.id}`);
+  assert(INDEXABLE_TALKS.some((other) => other.id === talk.related && other.id !== talk.id));
+  assert(deckHtml.includes(`href="/s/${talk.related}"`));
+  assert(deckHtml.includes(`href="${talk.resource.url}"`));
+  assert(!deckHtml.includes('Streamlit Workshop01 / 01'));
+  assert(!deckHtml.includes('<p>Compound Engineering</p>\n<p>/ '));
 
   // Ensure crawlable slide content exists in static shell.
   assert(deckHtml.includes('<main data-seo-shell'), `Deck ${talk.id} missing crawlable <main> shell`);

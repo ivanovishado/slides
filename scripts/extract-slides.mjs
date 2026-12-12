@@ -41,6 +41,7 @@ function normalizeInline(str) {
 function isBoilerplateLine(text) {
   const t = text.trim();
   if (!t) return true;
+  if (/^(?:UdeG x GDG · Streamlit Workshop|COMPOUND ENGINEERING \/\/ 2026)\s*\d+\s*\/\s*\d+$/.test(t)) return true;
   if (/^\d{1,2}\s*\/\s*\d{1,2}$/.test(t)) return true;
   if (/^(Posadev 2026|COMPOUND ENGINEERING \/\/ 2026|UdeG x GDG · Streamlit Workshop|CLAUDE COMMUNITY GDL)$/i.test(t)) {
     return true;
@@ -333,10 +334,29 @@ export async function extractAllDecks(slidesDirUrl) {
       const slides = pages.map((PageComponent, index) => {
         const html = renderToStaticMarkup(React.createElement(PageComponent));
         const { blocks, links } = extractBlocks(html);
+        // The two conference themes repeat a navigation strip after the slide body.
+        if (id === 'compound-engineering-posadev' || id === 'compound-engineering-claude') {
+          const footer = blocks.findLastIndex((b) => b.kind === 'p' && /^Compound Engineering$/i.test(b.text));
+          if (footer > 0 && blocks.slice(footer + 1).every((b) =>
+            b.kind === 'p' && /^(Problema|Idea|Lo que hicimos|A escala|Cierre|\/ .+)$/.test(b.text))) {
+            blocks.splice(footer);
+          }
+        }
+        const heading = id === 'compound-engineering-posadev' && index === 0
+          ? 'Compound Engineering en producción'
+          : pickSlideHeading(blocks, index);
+        const repeated = blocks.findIndex((b) => ['h1', 'h2', 'h3', 'p'].includes(b.kind) && b.text === heading);
+        if (repeated >= 0) blocks.splice(repeated, 1);
+        if (id === 'compound-engineering-posadev' && index === 0) {
+          const labels = new Set(['compound_engineering.conf', 'COMPOUND', 'ENGINEERING', 'sesiones.compound()', 'compound.md · v2']);
+          for (let i = blocks.length - 1; i >= 0; i--) {
+            if (labels.has(blocks[i].text)) blocks.splice(i, 1);
+          }
+        }
         const rawNote = typeof notes[index] === 'string' ? notes[index].trim() : '';
         return {
           number: index + 1,
-          heading: pickSlideHeading(blocks, index),
+          heading,
           blocks,
           links,
           note: rawNote || null,
