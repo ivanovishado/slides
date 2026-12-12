@@ -167,7 +167,7 @@ function buildDeckMarkdown(talk, extracted, lastMod) {
     `- **Language:** ${talk.lang === 'es' ? 'Spanish (es)' : 'English (en)'}`,
     `- **Slides:** ${extracted.slideCount}`,
     `- **Topics:** ${talk.topics.join(', ')}`,
-    `- **Interactive deck:** [${talk.url}](${talk.url})`,
+    `- **Interactive deck:** [${talk.title}](${talk.url}?p=1)`,
     `- **Canonical URL:** [${talk.canonicalUrl}](${talk.canonicalUrl})`,
   ];
 
@@ -215,7 +215,7 @@ function buildDeckStaticHtml(talk, extracted) {
       const noteHtml = slide.note
         ? `<aside aria-label="Speaker notes"><h4>${talk.lang === 'es' ? 'Notas del ponente' : 'Speaker notes'}</h4><p>${escapeHtml(slide.note)}</p></aside>`
         : '';
-      return `<section><h2>Slide ${slide.number}: ${escapeHtml(slide.heading)}</h2>\n${bodyHtml}\n${noteHtml}</section>`;
+      return `<section id="slide-${slide.number}"><h2><a href="?p=${slide.number}">${talk.lang === 'es' ? 'Diapositiva' : 'Slide'} ${slide.number}</a>: ${escapeHtml(slide.heading)}</h2>\n${bodyHtml}\n${noteHtml}</section>`;
     })
     .join('\n');
 
@@ -231,8 +231,9 @@ function buildDeckStaticHtml(talk, extracted) {
     <p><a href="/">Talks &amp; Workshops</a> &middot; <a href="${HOME_ORIGIN}/">Ivan Galaviz</a></p>
     <h1>${escapeHtml(talk.title)}</h1>
     <p>${escapeHtml(talk.description)}</p>
-    <p><strong>Event:</strong> ${escapeHtml(talk.event)} &middot; <strong>Date:</strong> <time datetime="${escapeHtml(talk.date)}">${escapeHtml(talk.date)}</time> &middot; <strong>Language:</strong> ${escapeHtml(talk.lang.toUpperCase())} &middot; <strong>Slides:</strong> ${extracted.slideCount}</p>
-    <p><a href="/s/${talk.id}.md">Read as Markdown (.md)</a></p>
+    <p><strong>${talk.lang === 'es' ? 'Evento' : 'Event'}:</strong> ${escapeHtml(talk.event)} &middot; <strong>${talk.lang === 'es' ? 'Fecha' : 'Date'}:</strong> <time datetime="${escapeHtml(talk.date)}">${escapeHtml(talk.date)}</time> &middot; <strong>${talk.lang === 'es' ? 'Idioma' : 'Language'}:</strong> ${escapeHtml(talk.lang.toUpperCase())} &middot; <strong>${talk.lang === 'es' ? 'Diapositivas' : 'Slides'}:</strong> ${extracted.slideCount}</p>
+    <p><a class="open" href="?p=1">${talk.lang === 'es' ? 'Abrir presentación' : 'Open presentation'} ↗</a> &nbsp; <a href="/s/${talk.id}.md">Markdown</a></p>
+    ${talk.id === 'compound-engineering-posadev' ? `<p><a href="${HOME_ORIGIN}/work/netflix/">Mi trabajo en Netflix (en inglés)</a></p>` : ''}
     ${notice}
   </header>
   <article>
@@ -247,8 +248,9 @@ function buildHomeStaticHtml(talkRecords) {
     .map(({ talk, extracted }) => {
       const badge = talk.flagship ? 'Flagship' : 'Archive edition';
       return `<li>
+        <a href="/s/${talk.id}" tabindex="-1" aria-hidden="true"><img src="${talk.ogImage}" alt="" width="1200" height="630"></a>
         <h2><a href="/s/${talk.id}">${escapeHtml(talk.title)}</a></h2>
-        <p>${escapeHtml(talk.description)}</p>
+        <p lang="${talk.lang}">${escapeHtml(talk.description)}</p>
         <p>${escapeHtml(talk.event)} &middot; <time datetime="${escapeHtml(talk.date)}">${escapeHtml(talk.date)}</time> &middot; ${escapeHtml(talk.lang.toUpperCase())} &middot; ${extracted.slideCount} slides &middot; ${badge} &middot; <a href="/s/${talk.id}.md">Markdown</a></p>
       </li>`;
     })
@@ -256,15 +258,17 @@ function buildHomeStaticHtml(talkRecords) {
 
   return `<main data-seo-shell style="max-width:56rem;margin:0 auto;padding:2rem 1.25rem;font-family:system-ui,sans-serif;line-height:1.6">
   <header>
-    <h1>${escapeHtml(SITE_META.title)}</h1>
-    <p>${escapeHtml(SITE_META.description)}</p>
-    <p>By <a href="${HOME_ORIGIN}/">${escapeHtml(AUTHOR.name)}</a> (${escapeHtml(AUTHOR.jobTitle)}) &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="/index.md">Markdown index</a> &middot; <a href="${REPO_URL}">GitHub</a></p>
+    <nav><a href="${HOME_ORIGIN}/">Ivan Galaviz</a> &middot; <a href="/about">About</a> &middot; <a href="/contact">Contact</a></nav>
+    <h1>Talks &amp; workshops</h1>
+    <p>Explore my slides and speaker notes in Spanish on AI coding agents, Compound Engineering and building apps with Streamlit.</p>
+    <p><a class="open" href="?view=library">Browse interactive library ↗</a></p>
   </header>
   <section aria-label="Talks and workshops">
     <ol>
       ${items}
     </ol>
   </section>
+  <footer><a href="/privacy">Privacy</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="/index.md">Markdown index</a> &middot; <a href="${REPO_URL}">GitHub</a></footer>
 </main>`;
 }
 
@@ -650,7 +654,28 @@ function injectHeadAndShell(baseHtml, opts) {
     );
   }
 
+  // Keep the transcript independent of the interactive app and its global layout.
   return baseHtml
+    .replace(/<script type="module"[^>]*><\/script>/g, '')
+    .replace(/<link rel="(?:stylesheet|modulepreload)"[^>]*>/g, '')
+    .replace('</head>', `<style>
+      body { margin: 0; overflow-wrap: anywhere; }
+      body .site-github-link { display: none; }
+      footer { margin-top: 3rem; }
+      a { color: #194db5; text-underline-offset: .18em; }
+      .dark a { color: #99beff; }
+      h1, h2 { text-wrap: balance; line-height: 1.18; letter-spacing: -.035em; }
+      h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); margin: .6em 0 .35em; }
+      header, article { max-width: 44rem; margin: auto; }
+      header { padding-bottom: 1.5rem; }
+      header > h1 + p { font-size: 1.2rem; }
+      a.open { display: inline-block; background: #194db5; color: white; padding: .7rem 1.1rem; border-radius: .5rem; text-decoration: none; font-weight: 600; }
+      article section { border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); padding: 1rem 0 2rem; }
+      aside { border-left: .2rem solid currentColor; padding-left: 1rem; }
+      pre, table { display: block; overflow-x: auto; }
+      main > section > ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 2rem; list-style: none; padding: 0; }
+      img { width: 100%; height: auto; border-radius: .6rem; }
+    </style></head>`)
     .replace(/<html\s+lang="[^"]*">/, `<html lang="${escapeHtml(opts.lang)}">`)
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(opts.title)}</title>`)
     .replace('</head>', `${metaTags.join('\n')}\n  </head>`)
@@ -902,9 +927,25 @@ for (const talk of ALL_TALKS) {
   }
 }
 
+// Open-slide owns only explicit viewer, library and presenter requests.
+const titles = Object.fromEntries(ALL_TALKS.map((talk) => [new URL(talk.url).pathname, talk.seoTitle]));
+titles['/'] = SITE_META.title;
+await writeDist('viewer.html', baseHtml.replace('</head>', `
+    <meta name="robots" content="noindex, follow">
+    <script>
+      const titles = ${JSON.stringify(titles).replaceAll('<', '\\u003c')};
+      function syncTitle() {
+        const title = titles[location.pathname];
+        if (title && document.title !== title) document.title = title;
+      }
+      new MutationObserver(syncTitle).observe(document.querySelector('title'), {childList: true});
+      syncTitle();
+    </script>
+  </head>`));
+
 const talkRecords = ALL_TALKS.map((talk) => {
   const extracted = extractedMap.get(talk.id);
-  const lastMod = gitLastMod(`slides/${talk.id}`, talk.date);
+  const lastMod = gitLastMod(`slides/${talk.id} talks.meta.json scripts/generate-seo-pages.mjs`, talk.date);
   return { talk, extracted, lastMod };
 });
 

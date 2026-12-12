@@ -31,7 +31,7 @@ export function createDistAssets(distDir = dist) {
     async fetch(input) {
       const req = typeof input === 'string' ? new Request(input) : input;
       const pathname = decodeURIComponent(new URL(req.url).pathname);
-      const rel = pathname.replace(/^\/+/, '');
+      const rel = pathname === '/viewer' ? 'viewer.html' : pathname.replace(/^\/+/, '');
       let filePath = resolve(distDir, rel);
       if (!filePath.startsWith(distDir)) return new Response('Forbidden', { status: 403 });
       if (existsSync(filePath) && statSync(filePath).isDirectory()) {

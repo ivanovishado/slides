@@ -557,7 +557,7 @@ export default {
         const mdRes = await serveMarkdown(env, url.origin, '/index.md', 200, isHead, canonicalUrl);
         if (mdRes) return mdRes;
       }
-      const htmlRes = await env.ASSETS.fetch(new Request(new URL('/index.html', url.origin), { method: request.method }));
+      const htmlRes = await env.ASSETS.fetch(new Request(new URL(url.searchParams.get('view') === 'library' ? '/viewer' : '/index.html', url.origin), { method: request.method }));
       if (htmlRes.ok) return serveHtml(htmlRes, isHead, '/index.md', 200);
     }
 
@@ -585,7 +585,7 @@ export default {
     // Presenter route: /s/<id>/presenter — always serve SPA shell HTML for valid decks.
     const presenterMatch = norm.match(/^\/s\/([^/]+)\/presenter$/);
     if (presenterMatch?.[1] && TALK_BY_ID[presenterMatch[1]]) {
-      const htmlRes = await env.ASSETS.fetch(new Request(new URL('/index.html', url.origin), { method: request.method }));
+      const htmlRes = await env.ASSETS.fetch(new Request(new URL('/viewer', url.origin), { method: request.method }));
       if (htmlRes.ok) return serveHtml(htmlRes, isHead, `/s/${presenterMatch[1]}.md`, 200);
     }
 
@@ -620,7 +620,7 @@ export default {
           if (mdRes) return mdRes;
         }
         const htmlRes = await env.ASSETS.fetch(
-          new Request(new URL(`/s/${talk.id}.html`, url.origin), { method: request.method }),
+          new Request(new URL(url.searchParams.has('p') || url.searchParams.get('view') === 'assets' ? '/viewer' : `/s/${talk.id}.html`, url.origin), { method: request.method }),
         );
         if (htmlRes.ok) return serveHtml(htmlRes, isHead, `/s/${talk.id}.md`, 200);
       }
@@ -628,7 +628,7 @@ export default {
 
     // SPA shell routes for open-slide home browser (/themes, /themes/<id>, /assets).
     if (norm === '/themes' || norm.startsWith('/themes/') || norm === '/assets') {
-      const htmlRes = await env.ASSETS.fetch(new Request(new URL('/index.html', url.origin), { method: request.method }));
+      const htmlRes = await env.ASSETS.fetch(new Request(new URL('/viewer', url.origin), { method: request.method }));
       if (htmlRes.ok) return serveHtml(htmlRes, isHead, '/index.md', 200);
     }
 
