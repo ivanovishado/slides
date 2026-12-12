@@ -159,7 +159,9 @@ function buildDeckMarkdown(talk, extracted, lastMod) {
   const header = [
     `# ${talk.title}`,
     '',
-    talk.description,
+    talk.summary,
+    '',
+    `[${talk.resource.label}](${talk.resource.url}) · [${TALK_BY_ID[talk.related].title}](${TALK_BY_ID[talk.related].url})`,
     '',
     `- **Author:** [${AUTHOR.name}](${AUTHOR.url}) (${AUTHOR.jobTitle})`,
     `- **Event:** ${talk.event}`,
@@ -215,30 +217,34 @@ function buildDeckStaticHtml(talk, extracted) {
       const noteHtml = slide.note
         ? `<aside aria-label="Speaker notes"><h4>${talk.lang === 'es' ? 'Notas del ponente' : 'Speaker notes'}</h4><p>${escapeHtml(slide.note)}</p></aside>`
         : '';
-      return `<section id="slide-${slide.number}"><h2><a href="?p=${slide.number}">${talk.lang === 'es' ? 'Diapositiva' : 'Slide'} ${slide.number}</a>: ${escapeHtml(slide.heading)}</h2>\n${bodyHtml}\n${noteHtml}</section>`;
+      return `<section id="slide-${slide.number}"><h2><a href="?p=${slide.number}">${talk.lang === 'es' ? 'Diapositiva' : 'Slide'} ${slide.number}</a>: ${renderInlineMarkdownToHtml(slide.heading)}</h2>\n${bodyHtml}\n${noteHtml}</section>`;
     })
     .join('\n');
 
   const notice =
     !talk.indexable && talk.canonicalTo && TALK_BY_ID[talk.canonicalTo]
-      ? `<p>Superseded draft. See the flagship edition: <a href="/s/${talk.canonicalTo}">${escapeHtml(TALK_BY_ID[talk.canonicalTo].title)}</a>.</p>`
+      ? `<p>Borrador anterior. Consulta la edición de Posadev en <a href="/s/${talk.canonicalTo}">${escapeHtml(TALK_BY_ID[talk.canonicalTo].title)}</a>.</p>`
       : talk.preferredEdition && TALK_BY_ID[talk.preferredEdition]
-        ? `<p>Looking for the newest Compound Engineering talk? See <a href="/s/${talk.preferredEdition}">${escapeHtml(TALK_BY_ID[talk.preferredEdition].title)}</a>.</p>`
+        ? `<p>Consulta la edición más reciente de <a href="/s/${talk.preferredEdition}">${escapeHtml(TALK_BY_ID[talk.preferredEdition].title)}</a>.</p>`
         : '';
 
   return `<main data-seo-shell style="max-width:56rem;margin:0 auto;padding:2rem 1.25rem;font-family:system-ui,sans-serif;line-height:1.6">
   <header>
     <p><a href="/">Talks &amp; Workshops</a> &middot; <a href="${HOME_ORIGIN}/">Ivan Galaviz</a></p>
     <h1>${escapeHtml(talk.title)}</h1>
-    <p>${escapeHtml(talk.description)}</p>
+    <p>${escapeHtml(talk.summary)}</p>
     <p><strong>${talk.lang === 'es' ? 'Evento' : 'Event'}:</strong> ${escapeHtml(talk.event)} &middot; <strong>${talk.lang === 'es' ? 'Fecha' : 'Date'}:</strong> <time datetime="${escapeHtml(talk.date)}">${escapeHtml(talk.date)}</time> &middot; <strong>${talk.lang === 'es' ? 'Idioma' : 'Language'}:</strong> ${escapeHtml(talk.lang.toUpperCase())} &middot; <strong>${talk.lang === 'es' ? 'Diapositivas' : 'Slides'}:</strong> ${extracted.slideCount}</p>
     <p><a class="open" href="?p=1">${talk.lang === 'es' ? 'Abrir presentación' : 'Open presentation'} ↗</a> &nbsp; <a href="/s/${talk.id}.md">Markdown</a></p>
     ${talk.id === 'compound-engineering-posadev' ? `<p><a href="${HOME_ORIGIN}/work/netflix/">Mi trabajo en Netflix (en inglés)</a></p>` : ''}
+    <p><a href="${escapeHtml(talk.resource.url)}">${escapeHtml(talk.resource.label)}</a></p>
     ${notice}
   </header>
   <article>
     ${slidesHtml}
   </article>
+  <footer><h2>Para seguir explorando</h2>
+    <a href="/s/${talk.related}">${escapeHtml(TALK_BY_ID[talk.related].title)}</a> &middot; <a href="/">Todas las charlas</a>
+  </footer>
 </main>`;
 }
 
@@ -945,7 +951,7 @@ await writeDist('viewer.html', baseHtml.replace('</head>', `
 
 const talkRecords = ALL_TALKS.map((talk) => {
   const extracted = extractedMap.get(talk.id);
-  const lastMod = gitLastMod(`slides/${talk.id} talks.meta.json scripts/generate-seo-pages.mjs`, talk.date);
+  const lastMod = gitLastMod(`slides/${talk.id} talks.meta.json scripts/generate-seo-pages.mjs scripts/extract-slides.mjs`, talk.date);
   return { talk, extracted, lastMod };
 });
 

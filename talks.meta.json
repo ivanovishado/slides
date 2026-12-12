@@ -22,6 +22,9 @@
   },
   "decks": {
     "compound-engineering-posadev": {
+      "summary": "Un fallo de memoria en las pruebas me llevó a repetir el mismo intento durante varias sesiones. A partir de ese caso, explico cómo decidir qué guardar en AGENTS.md, qué decisión merece un ADR y qué comprobación conviene automatizar con un hook. Al final encontrarás el prompt que uso para cerrar una sesión.",
+      "related": "compound-engineering-claude",
+      "resource": { "label": "Ejemplos de AGENTS.md", "url": "https://agents.md/" },
       "title": "Compound Engineering — Posadev 2026",
       "seoTitle": "Compound Engineering en producción (Posadev 2026) | Ivan Galaviz",
       "description": "Cómo conservar lo aprendido en 83 sesiones con agentes de código en Netflix. Ivan Galaviz explica en Posadev cómo usa AGENTS.md, ADRs y hooks.",
@@ -51,6 +54,9 @@
       ]
     },
     "antigravity-tips-tricks": {
+      "summary": "¿Cuándo conviene editar el código directamente y cuándo delegar una tarea? Compara las dos vistas de Antigravity, aprende a guardar un flujo de trabajo repetible y revisa cómo conectar herramientas con MCP. El ejemplo del navegador muestra una forma de comprobar el resultado.",
+      "related": "compound-engineering-posadev",
+      "resource": { "label": "Introducción al protocolo MCP", "url": "https://modelcontextprotocol.io/docs/getting-started/intro" },
       "title": "Google Antigravity: tips & tricks",
       "seoTitle": "Google Antigravity: consejos para trabajar con agentes | Ivan Galaviz",
       "description": "Aprende a coordinar agentes en Google Antigravity, elegir entre Editor View y Manager Surface y conectar herramientas con MCP. Charla en español de Ivan Galaviz.",
@@ -78,6 +84,9 @@
       ]
     },
     "streamlit-workshop": {
+      "summary": "Parte de un archivo de precios diarios de Bitcoin y sigue el recorrido de un dato desde un filtro hasta una gráfica. Verás qué se vuelve a ejecutar cuando cambia un widget, cómo comprobar el resultado en una tabla y cómo publicar el tablero en Streamlit Community Cloud.",
+      "related": "antigravity-tips-tricks",
+      "resource": { "label": "Cómo evitar cálculos repetidos con la caché de Streamlit", "url": "https://docs.streamlit.io/develop/concepts/architecture/caching" },
       "title": "Streamlit: de notebook a dashboard de Bitcoin",
       "seoTitle": "Taller de Streamlit: de notebook a dashboard de Bitcoin | Ivan Galaviz",
       "description": "Convierte un notebook de Jupyter en un dashboard interactivo de Bitcoin con Python y Streamlit. Practica con filtros y widgets y publica tu aplicación.",
@@ -104,6 +113,9 @@
       ]
     },
     "compound-engineering-claude": {
+      "summary": "Elige una tarea que sueles explicar cada vez que abres Claude Code. Durante cinco días vas a documentar el contexto en CLAUDE.md, preparar un plan y separar la implementación de la revisión con subagentes. La prueba final es abrir una sesión nueva y ver qué instrucciones ya puedes omitir.",
+      "related": "antigravity-tips-tricks",
+      "resource": { "label": "Cómo gestiona Claude Code la memoria del proyecto", "url": "https://code.claude.com/docs/en/memory" },
       "title": "Compound Engineering — Claude Community GDL",
       "seoTitle": "Compound Engineering con Claude Code (Claude Community GDL) | Ivan Galaviz",
       "description": "Un plan de cinco días para adoptar Compound Engineering con Claude Code. Aprende a usar CLAUDE.md, subagentes y hooks con Ivan Galaviz en Guadalajara.",
@@ -132,6 +144,9 @@
       ]
     },
     "compound-engineering": {
+      "summary": "Esta primera versión plantea cómo conservar el contexto que se pierde al cerrar una sesión con un agente. La charla de Posadev retoma la pregunta con ejemplos de producción.",
+      "related": "compound-engineering-posadev",
+      "resource": { "label": "Ejemplos de AGENTS.md", "url": "https://agents.md/" },
       "title": "Compound Engineering (borrador julio 2026)",
       "seoTitle": "De prompts desechables a sistemas que aprenden: Compound Engineering | Ivan Galaviz",
       "description": "Borrador inicial de julio 2026 sobre Compound Engineering, reemplazado por la edición más reciente y completa de Posadev 2026.",
