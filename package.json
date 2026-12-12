@@ -16,7 +16,7 @@
     "sync:skills": "open-slide sync:skills"
   },
   "dependencies": {
-    "@open-slide/core": "^2.2.0",
+    "@open-slide/core": "^2.6.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
