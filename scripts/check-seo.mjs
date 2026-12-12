@@ -99,7 +99,8 @@ for (const talk of ALL_TALKS) {
 
   // Ensure crawlable slide content exists in static shell.
   assert(deckHtml.includes('<main data-seo-shell'), `Deck ${talk.id} missing crawlable <main> shell`);
-  assert(deckHtml.includes('Slide 1:'), `Deck ${talk.id} missing extracted Slide 1 content`);
+  assert(!deckHtml.includes('<script type="module"'), 'Reader must not mount the SPA');
+  assert(deckHtml.includes('id="slide-1"') && deckHtml.includes('href="?p=1"'), `Deck ${talk.id} missing extracted Slide 1 content`);
 
   // Validate Markdown mirror frontmatter + body.
   const md = readDist(`s/${talk.id}.md`);
@@ -196,6 +197,13 @@ assert.equal(serverCard.tools, undefined, 'v1 server card must omit static tools
 
 // 7. Validate Cloudflare Worker behavior in-process against dist/.
 const env = { ASSETS: createDistAssets(distDir) };
+
+for (const path of ['/?view=library', '/s/compound-engineering-posadev?p=2', '/s/compound-engineering-posadev/presenter']) {
+  const viewer = await worker.fetch(new Request(SITE_ORIGIN + path), env);
+  const html = await viewer.text();
+  assert(html.includes('<script type="module"') && html.includes('noindex, follow'), path);
+}
+assert(!homeHtml.includes('<script type="module"'));
 
 // Content negotiation on / and /s/<id>.
 const mdHome = await worker.fetch(new Request(`${SITE_ORIGIN}/`, { headers: { Accept: 'text/markdown' } }), env);
